@@ -161,3 +161,26 @@ a:focus-visible,button:focus-visible{outline:3px solid #7cc4f0;outline-offset:3p
 .wrap-pc{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:4px 20px}
 .wrap-pc h3{margin:6px 0 4px;font-size:17px}
 .wrap-pc ul{margin:0;padding-left:20px;line-height:1.6}
+
+/* SEO additions */
+.hero .kicker{margin:10px 0 24px;line-height:1.35;color:#fff;font-weight:600;letter-spacing:.04em;text-shadow:0 1px 3px rgba(0,0,0,.5);font-size:clamp(15px,2.6vw,18px)}
+.guides-head{background:#000;color:#fff;text-align:center;padding:48px 24px 0}
+.guides-head h2{margin:0;font-family:Oswald,Impact,sans-serif;font-weight:600;font-size:clamp(32px,6vw,44px)}
+.guides-head+.buy{padding-top:28px}
+.foot-links{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;margin-top:14px;font-size:14px}
+.prose{max-width:760px;margin:0 auto;font-size:17px;line-height:1.65}
+.prose h2{font-size:clamp(24px,4.5vw,30px);font-weight:600;margin:30px 0 8px;line-height:1.2}
+.prose h2:first-child{margin-top:0}
+.prose a{color:#1f6fa8}
+.prose ul{padding-left:22px}
+.cmp-table{border:1px solid #d9e3ea;border-radius:10px;overflow:hidden;background:#fff;margin:12px 0 6px;font-size:15.5px}
+.ct-row{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:8px;padding:11px 14px;border-top:1px solid #edf2f6}
+.ct-row:first-child{border-top:0}
+.ct-head{background:#000;color:#fff;font-weight:600}
+.ct-row span:not(:first-child){text-align:right;font-weight:600}
+.ct-head span{font-weight:600}
+.faq-band{background:#fff}
+.faq{border-bottom:1px solid #d9e3ea;padding:6px 0}
+.faq summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+.faq p{margin:0 0 12px}
+.diff-item .num{font-size:18px}
