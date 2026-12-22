@@ -33,9 +33,6 @@ a:focus-visible,button:focus-visible{outline:3px solid #7cc4f0;outline-offset:3p
 .about img{flex:0 1 330px;width:330px;height:auto}
 @media(max-width:600px){.about{padding:56px 22px 64px}}
 
-/* Chart band (rates widget spot) */
-.chart{background:url(/img/chart.jpg) center/cover;min-height:380px;display:flex;align-items:center;justify-content:center;padding:24px}
-
 /* Buying cards */
 
 /* Buying tools */

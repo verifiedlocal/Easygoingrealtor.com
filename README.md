@@ -20,5 +20,4 @@ Plain static website (HTML + CSS, no build step), hosted on Cloudflare Pages.
 ## Before going live
 
 1. Paste the Google Apps Script `/exec` URL into `var SCRIPT_URL = "";` in `selling/index.html`.
-2. Paste the RateMastery widget code into `index.html` where the comment marks it.
 3. Rebuild "Start The Journey" and "Parties Involved in a Deal" (Buying page), which still link to the Hostinger site.
