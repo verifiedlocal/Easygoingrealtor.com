@@ -32,7 +32,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #7cc4f0;outline-offset:3p
 .about h2{margin:0 0 22px;font-weight:300;font-size:clamp(38px,6vw,50px);line-height:1.1}
 .about p{margin:0 0 16px;font-weight:300;font-size:16px;line-height:1.6}
 .about img{flex:0 1 330px;width:330px;height:auto}
-@media(max-width:600px){.about{padding:56px 22px 64px}}
+@media(max-width:600px){.about{padding:56px 22px 64px;flex-direction:column-reverse;flex-wrap:nowrap;justify-content:center;text-align:center;gap:36px}.about .text{flex:none;max-width:none}.about img{flex:none;width:min(330px,100%);margin:0 auto}}
 
 /* Buying cards */
 
