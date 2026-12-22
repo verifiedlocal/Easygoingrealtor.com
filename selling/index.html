@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Selling | Find Your Listing Services | Cole Tanner</title>
+<meta name="description" content="Answer 3 quick questions to see the listing services and price that fit your home sale, tailored to what matters to you.">
+<link rel="icon" href="/img/ctre.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Oswald:wght@600;700&family=League+Gothic&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+<header class="site-header">
+<a class="logo" href="/" aria-label="Cole Tanner, home"><img src="/img/logo.png" alt="Verified Local, Cole Tanner, your Utah real estate broker" width="320" height="109"></a>
+<nav class="site-nav" aria-label="Main"><a href="/">Home</a><a href="/selling/" aria-current="page">Selling</a><a href="/buying/">Buying</a></nav>
+</header>
+<main>
+<section class="page-band">
+<!-- SCRIPT_URL: paste your Google Apps Script /exec URL into the form script below. -->
+<div id="ctlp">
+<style>
+#ctlp{--wood:#111111;--wood2:#1f2a33;--cream:#ffffff;--ink:#111111;--soft:#5b6670;--line:#d9e3ea;--card:#ffffff;--acc:#3a9ad9;--acc2:#7cc4f0;
+  font:16px/1.5 Montserrat,system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:#f4f8fb;max-width:640px;margin:0 auto;border-radius:10px;overflow:hidden;box-shadow:0 2px 14px rgba(0,0,0,.08)}
+#ctlp *{box-sizing:border-box}
+#ctlp .hd{background:linear-gradient(135deg,var(--wood2),var(--wood));color:#fff;text-align:center;padding:22px 18px 18px}
+#ctlp .kick{font:600 12px Cinzel,Georgia,serif;letter-spacing:.16em;color:var(--cream);text-transform:uppercase;margin:0}
+#ctlp h2{font:400 44px/.95 "Bebas Neue",Impact,sans-serif;letter-spacing:.01em;margin:8px 0 6px;color:#fff}
+#ctlp .hd p{margin:0 auto;max-width:34ch;color:#e6eef4;font-size:15px}
+#ctlp .bd{padding:20px 18px 22px}
+#ctlp .prog{display:flex;gap:6px;margin:0 0 16px}
+#ctlp .prog i{flex:1;height:5px;border-radius:3px;background:var(--line)}
+#ctlp .prog i.on{background:var(--acc)}
+#ctlp .step{display:none}
+#ctlp .step.show{display:block}
+#ctlp h3{font-size:19px;line-height:1.3;margin:0 0 4px}
+#ctlp .hint{color:var(--soft);font-size:14px;margin:0 0 14px}
+#ctlp .rate{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px;margin-bottom:10px}
+#ctlp .rate b{display:block;font-size:16px;margin-bottom:8px}
+#ctlp .rate small{display:block;color:var(--soft);font-size:13px;margin-bottom:8px}
+#ctlp .scale{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+#ctlp .scale button{min-height:44px;border:1.5px solid var(--line);background:#fff;border-radius:6px;font:700 17px Montserrat,sans-serif;color:var(--ink);cursor:pointer}
+#ctlp .scale button.sel{background:var(--acc);border-color:var(--acc);color:#fff}
+#ctlp .ends span:first-child{text-align:left}#ctlp .ends span:last-child{text-align:right}#ctlp .ends{display:grid;grid-template-columns:1fr 1fr 1fr;text-align:center;font-size:12px;color:var(--soft);margin-top:4px}
+#ctlp .opt{display:block;width:100%;text-align:left;min-height:52px;padding:12px 14px;margin-bottom:8px;border:1.5px solid var(--line);background:var(--card);border-radius:8px;font:600 15.5px Montserrat,sans-serif;color:var(--ink);cursor:pointer}
+#ctlp .opt span{display:block;font-weight:500;font-size:13px;color:var(--soft)}
+#ctlp .opt.sel{border-color:var(--acc);background:#e8f4fc}
+#ctlp .nav{display:flex;gap:10px;margin-top:14px}
+#ctlp .btn{flex:1;min-height:50px;border-radius:6px;border:0;background:var(--acc);color:#fff;font:400 22px/1 "Bebas Neue",Impact,sans-serif;letter-spacing:.04em;cursor:pointer}
+#ctlp .btn.ghost{flex:0 0 auto;padding:0 18px;background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+#ctlp .btn:disabled{opacity:.35;cursor:default}
+#ctlp .btn:focus-visible,#ctlp .opt:focus-visible,#ctlp .scale button:focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
+#ctlp .plan{background:linear-gradient(135deg,var(--wood2),var(--wood));color:#fff;border-radius:8px;padding:16px}
+#ctlp .plan .kick{color:var(--cream)}
+#ctlp .plan h4{font:400 34px/1 "Bebas Neue",Impact,sans-serif;margin:6px 0 2px;letter-spacing:.01em}
+#ctlp .plan .rate2{font-size:15px;color:#e6eef4;margin:0}
+#ctlp .sec{margin-top:14px}
+#ctlp .sec h5{font-size:15px;margin:0 0 6px}
+#ctlp ul{margin:0;padding-left:20px}
+#ctlp li{margin:3px 0;font-size:15px}
+#ctlp .bm{border-left:4px solid var(--acc);background:var(--card);padding:10px 12px;border-radius:0 8px 8px 0;font-size:15px;margin-top:14px}
+#ctlp .svc{list-style:none;padding:0;margin:0}#ctlp .svc li{padding:10px 0;border-bottom:1px solid var(--line);margin:0}#ctlp .ck{display:flex;gap:10px;align-items:flex-start;margin:0;font-weight:400;font-size:15px;cursor:pointer}#ctlp .ck input{width:20px;height:20px;min-height:0;margin:1px 0 0;flex:none;accent-color:var(--acc)}#ctlp .svc details{margin:4px 0 0 30px}#ctlp .svc summary{font-size:13px;font-weight:600;color:var(--acc)}#ctlp .svc details p.whyme{color:var(--ink)}#ctlp .svc details p{margin:6px 0 0;font-size:14px;color:var(--soft)}#ctlp .tag{font-style:normal;font-size:11px;font-weight:700;color:#fff;background:var(--acc);border-radius:99px;padding:1px 7px;margin-left:4px;white-space:nowrap}#ctlp .svc span{color:var(--soft);font-size:14px}#ctlp summary{cursor:pointer;font-weight:600;font-size:15px}#ctlp .more>summary{color:var(--acc);padding:8px 0}#ctlp .why{font-size:14px;color:var(--soft);margin-top:10px}
+#ctlp label{display:block;font-weight:600;font-size:14px;margin:10px 0 4px}
+#ctlp input,#ctlp select,#ctlp textarea{width:100%;min-height:46px;padding:10px 12px;border:1.5px solid var(--line);border-radius:6px;font:16px Montserrat,sans-serif;background:#fff;color:var(--ink)}
+#ctlp textarea{min-height:70px}
+#ctlp .soft{text-align:center;font-size:15px;margin:14px 0 0}#ctlp .lnk{background:none;border:0;padding:0;color:var(--acc);font:600 15px Montserrat,sans-serif;text-decoration:underline;cursor:pointer}#ctlp .repbox{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px;margin-top:10px}#ctlp .repbox h5{font-size:16px;margin:0 0 8px}#ctlp .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}#ctlp .two .opt{text-align:center;margin:0}#ctlp a.btn{display:flex;align-items:center;justify-content:center;text-decoration:none;width:100%}#ctlp #ctlp-pf p,#ctlp #ctlp-rok{margin:10px 0}#ctlp .fine{font-size:12px;color:var(--soft);margin-top:14px;line-height:1.45}
+#ctlp .ok{text-align:center;padding:10px 0}
+#ctlp .ok h3{font-size:22px}
+#ctlp .err{color:#a33;font-size:14px;margin-top:8px;min-height:1em}
+#ctlp .ft{background:var(--wood);color:#d9ccbd;text-align:center;font-size:13px;padding:12px}
+#ctlp .ft strong{color:#fff}
+#ctlp .ft a{color:var(--cream)}
+</style>
+
+<div class="hd">
+  <h2>Which listing services fit you?</h2>
+  <p>Every seller's needs are different. Answer 3 quick questions, and I'll tailor my services to fit yours.</p>
+</div>
+
+<div class="bd">
+  <div class="prog" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+  <!-- 1 -->
+  <div class="step show" data-s="1">
+    <h3>What matters most to you?</h3>
+    <p class="hint">Rate each from 1 to 5. A 3 means about the same as most sellers.</p>
+    <div class="rate" data-k="money"><b>Most money</b><div class="scale"></div><div class="ends"><span>Less than most</span><span>Typical</span><span>More than most</span></div></div>
+    <div class="rate" data-k="speed"><b>Fast sale</b><div class="scale"></div><div class="ends"><span>Less than most</span><span>Typical</span><span>More than most</span></div></div>
+    <div class="rate" data-k="ease"><b>Least hassle</b><div class="scale"></div><div class="ends"><span>Less than most</span><span>Typical</span><span>More than most</span></div></div>
+    <div class="nav"><button class="btn" data-next disabled>Next</button></div>
+  </div>
+
+
+  <!-- 3 -->
+  <div class="step" data-s="2">
+    <h3>How ready is your home?</h3>
+    <div data-q="condition">
+      <button class="opt" data-v="ready">Move-in ready</button>
+      <button class="opt" data-v="touch">Needs touch-ups<span>Paint, small fixes</span></button>
+      <button class="opt" data-v="work">Needs real work<span>Bigger repairs</span></button>
+    </div>
+    <div class="nav"><button class="btn ghost" data-back>Back</button><button class="btn" data-next disabled>Next</button></div>
+  </div>
+
+  <!-- 4 -->
+  <div class="step" data-s="3">
+    <h3>Will you live there while it's for sale?</h3>
+    <div data-q="occupancy">
+      <button class="opt" data-v="lived">Yes</button>
+      <button class="opt" data-v="partly">Partly moved out</button>
+      <button class="opt" data-v="vacant">No, it will be empty</button>
+    </div>
+    <div class="nav"><button class="btn ghost" data-back>Back</button><button class="btn" data-next disabled>See my services</button></div>
+  </div>
+
+
+  <!-- 6 result -->
+  <div class="step" data-s="4">
+    <div id="ctlp-result"></div>
+    <div class="sec" id="ctlp-formwrap">
+      <h3 style="margin-top:18px">Want this plan?</h3>
+      <p class="hint">Book a free walkthrough. We'll adjust anything that doesn't fit, then confirm it in writing.</p>
+      <form id="ctlp-form" novalidate>
+        <label for="ctlp-name">Name</label><input id="ctlp-name" name="name" autocomplete="name" required>
+        <label for="ctlp-addr">Home address</label><input id="ctlp-addr" name="address" autocomplete="street-address" required>
+        <label for="ctlp-phone">Phone</label><input id="ctlp-phone" name="phone" type="tel" autocomplete="tel">
+        <label for="ctlp-email">Email</label><input id="ctlp-email" name="email" type="email" autocomplete="email">
+        <p class="err" id="ctlp-err"></p>
+        <div class="nav"><button type="button" class="btn ghost" data-back>Back</button><button class="btn" type="submit">Book walkthrough</button></div>
+      </form>
+      <p class="soft">Not ready yet? <button type="button" class="lnk" id="ctlp-nr">Get a free home value report</button></p>
+      <div id="ctlp-rep" class="repbox" hidden>
+        <h5>Do you live in Parkway Fields?</h5>
+        <div class="two"><button type="button" class="opt" id="ctlp-pf-yes">Yes</button><button type="button" class="opt" id="ctlp-pf-no">No</button></div>
+        <div id="ctlp-pf" hidden><p>Your neighborhood report is ready now.</p><a class="btn" id="ctlp-report" href="/parkway-fields-report/">See the Parkway Fields report</a></div>
+        <form id="ctlp-rform" novalidate hidden>
+          <p style="margin:0 0 4px">I'll put together a value report for your home and email it to you.</p>
+          <label for="ctlp-raddr">Home address</label><input id="ctlp-raddr" autocomplete="street-address">
+          <label for="ctlp-remail">Email</label><input id="ctlp-remail" type="email" autocomplete="email">
+          <p class="err" id="ctlp-rerr"></p>
+          <button class="btn" type="submit" style="width:100%">Send me my report</button>
+        </form>
+        <p id="ctlp-rok" hidden><strong>Thanks!</strong> Your report is on its way, usually within a day or two.</p>
+      </div>
+    </div>
+    <div class="ok" id="ctlp-ok" hidden>
+      <h3>Got it, thank you!</h3>
+      <p>We'll reach out soon. Want to talk sooner? Call or text <a href="tel:8019197574">801-919-7574</a>.</p>
+    </div>
+    <p class="fine">Estimates only. Final terms are set in a written listing agreement. Commissions are negotiable. Buyer's agent pay, if any, is separate.</p>
+  </div>
+</div>
+
+
+<script>
+(function(){
+  var SCRIPT_URL = ""; // paste your Apps Script /exec URL here
+  var REPORT_URL = "/parkway-fields-report/"; // the "Not ready yet?" link
+  document.getElementById('ctlp-report').href = REPORT_URL;
+  function $(id){return document.getElementById(id);}
+  $('ctlp-nr').onclick=function(){ $('ctlp-rep').hidden=!$('ctlp-rep').hidden; };
+  $('ctlp-pf-yes').onclick=function(){ this.classList.add('sel'); $('ctlp-pf-no').classList.remove('sel'); $('ctlp-pf').hidden=false; $('ctlp-rform').hidden=true; };
+  $('ctlp-pf-no').onclick=function(){ this.classList.add('sel'); $('ctlp-pf-yes').classList.remove('sel'); $('ctlp-pf').hidden=true; $('ctlp-rform').hidden=false; };
+  function send(data,ok,bad){
+    if(!SCRIPT_URL){ bad('This form isn\'t connected yet. Please call or text <a href="tel:8019197574">801-919-7574</a>.'); return; }
+    var body=new URLSearchParams(data), sent=false;
+    try{ sent=navigator.sendBeacon && navigator.sendBeacon(SCRIPT_URL, body); }catch(x){}
+    if(sent){ ok(); return; }
+    fetch(SCRIPT_URL,{method:'POST',mode:'no-cors',body:body}).then(ok).catch(function(){ bad('Something went wrong. Please call or text <a href="tel:8019197574">801-919-7574</a>.'); });
+  }
+  $('ctlp-rform').addEventListener('submit',function(e){
+    e.preventDefault(); var err=$('ctlp-rerr'); err.textContent='';
+    var addr=$('ctlp-raddr').value.trim(), em=$('ctlp-remail').value.trim();
+    if(!addr||!em){ err.textContent='Please add your address and email.'; return; }
+    send({type:'Value report request', address:addr, email:em, money:A.money, speed:A.speed, ease:A.ease, condition:A.condition, occupancy:A.occupancy},
+      function(){ $('ctlp-rform').hidden=true; $('ctlp-rok').hidden=false; },
+      function(m){ err.innerHTML=m; });
+  });
+
+  var root=document.getElementById('ctlp');
+  var A={money:0,speed:0,ease:0,timeline:'',condition:'',occupancy:'',hometype:''};
+  var step=1, plan=null;
+
+  // rating buttons
+  root.querySelectorAll('.rate').forEach(function(r){
+    var k=r.getAttribute('data-k'), box=r.querySelector('.scale');
+    for(var i=1;i<=5;i++){(function(n){
+      var b=document.createElement('button'); b.type='button'; b.textContent=n;
+      b.setAttribute('aria-label',r.querySelector('b').textContent+': '+n+' of 5'+(n===3?', typical':''));
+      b.onclick=function(){A[k]=n; box.querySelectorAll('button').forEach(function(x){x.classList.toggle('sel',x===b)}); check();};
+      box.appendChild(b);})(i);}
+  });
+  // single-choice options
+  root.querySelectorAll('[data-q]').forEach(function(g){
+    var k=g.getAttribute('data-q');
+    g.querySelectorAll('.opt').forEach(function(o){ o.type='button';
+      o.onclick=function(){A[k]=o.getAttribute('data-v'); g.querySelectorAll('.opt').forEach(function(x){x.classList.toggle('sel',x===o)}); check();};
+    });
+  });
+  function ready(s){
+    if(s===1) return A.money&&A.speed&&A.ease;
+    return !!A[['','','condition','occupancy'][s]];
+  }
+  function check(){ var b=root.querySelector('.step[data-s="'+step+'"] [data-next]'); if(b) b.disabled=!ready(step); }
+  function go(s,noScroll){
+    step=s;
+    root.querySelectorAll('.step').forEach(function(x){x.classList.toggle('show',+x.getAttribute('data-s')===s)});
+    root.querySelectorAll('.prog i').forEach(function(x,i){x.classList.toggle('on',i<s)});
+    if(s===4) render();
+    check();
+    if(!noScroll) try{ root.scrollIntoView({behavior:'smooth',block:'start'}); }catch(e){}
+  }
+  root.querySelectorAll('[data-next]').forEach(function(b){ b.onclick=function(){ if(ready(step)) go(step+1); }; });
+  root.querySelectorAll('[data-back]').forEach(function(b){ b.onclick=function(){ go(step-1); }; });
+
+  function buildPlan(){
+    var M=A.money,S=A.speed,E=A.ease;
+    var allHigh = M>=4&&S>=4&&E>=4 && Math.max(M,S,E)-Math.min(M,S,E)<=1;
+    var p={};
+    var lived = A.occupancy!=='vacant', notReady = A.condition!=='ready';
+    var MENU = {
+      drone:['Drone photos','$149',149], tour:['Virtual tour','$209',209], floor:['Floor plan mapping','$77',77],
+      staging:['Professional staging','0.6% of sale price',0], vstage:['Virtual staging','$499',499],
+      showcase:['Showcase video','$64',64], cinematic:['Cinematic video','$800',800], ads:['Online marketing ads','Budget you choose',0],
+      openhouse:['Massive open house','$1,200',1200], postcards:['1,000 mailed postcards','$1,250 ($1.25 per card)',1250],
+      storage:['Unlimited storage units','$2,499',2499], cleaning:['Two professional cleanings','$500',500], dumpster:['Dumpster delivery','$650',650]
+    };
+    var pick={}, why={};
+    function add(k,r){ if(!pick[k]){ pick[k]=1; why[k]=r; } }
+    var mTxt='You rated most money a '+M, sTxt='You rated a fast sale a '+S, eTxt='You rated least hassle a '+E;
+    if(M>=3||S>=3) add('drone',(M>=S?mTxt:sTxt)+'. Aerial photos make your listing stand out in search results for very little cost, so more buyers click on it.');
+    if(S>=3) add('tour',sTxt+'. Buyers who tour online first book showings faster, and the ones who come are already serious.');
+    if(S>=4){ add('ads',sTxt+'. Ads put your home in front of local buyers on day one, when interest is highest.'); add('openhouse',sTxt+'. A big first-weekend open house brings many buyers through at once, which can lead to quicker offers.'); add('showcase',sTxt+'. A quick video gets shared on social media and keeps your listing in front of buyers.'); }
+    if(M>=3 && lived) { add('staging',mTxt+'. Staged homes photograph better and tend to draw stronger offers, even when your own furniture is nice.'); add('storage','You will be living there and staging is in your plan, so storage gives your furniture and extras somewhere to go while the home is staged.'); }
+    if(A.occupancy==='vacant'){ if(M>=3) add('staging',mTxt+' and your home will be empty. Empty rooms are hard for buyers to picture, and real furniture helps them see themselves there.'); else add('vstage','Your home will be empty, and you rated most money a '+M+'. Virtual staging furnishes the photos for much less than real staging.'); }
+    if(E>=4 && lived){ add('storage',eTxt+'. Packing the extras once means less to keep tidy for every showing.'); add('cleaning',eTxt+'. A deep clean before photos and a move-out clean means two fewer big jobs for you.'); }
+    if(A.occupancy==='partly') add('storage','You are partly moved out. Storage gives your packed boxes a home, so rooms look open in photos.');
+    if(notReady && E>=3) add('dumpster','Your home needs some work and '+eTxt.charAt(0).toLowerCase()+eTxt.slice(1)+'. A dumpster clears repair debris and clutter in one trip.');
+    if(A.condition==='work' && E>=4) add('cleaning','Your home needs real work and '+eTxt.charAt(0).toLowerCase()+eTxt.slice(1)+'. A deep clean after repairs and a move-out clean take those jobs off your list.');
+    if(pick.tour) add('floor','It pairs with your virtual tour, so buyers can see how the rooms fit together.');
+    p.menu=MENU; p.pick=pick; p.why=why;
+    p.adds = Object.keys(pick).map(function(k){ return {k:k,name:MENU[k][0],price:MENU[k][1],cost:MENU[k][2],why:why[k]}; });
+    p.other = Object.keys(MENU).filter(function(k){return !pick[k];}).map(function(k){return MENU[k][0]+' ('+MENU[k][1]+')';});
+    var flat = p.adds.reduce(function(t,x){return t+x.cost;},0);
+    var pct = 2.25 + (pick.staging?0.6:0);
+    p.pkg = 'Base service + '+p.adds.length+' add-on'+(p.adds.length===1?'':'s');
+    p.rate = pct.toFixed(2).replace(/0$/,'')+'%' + (flat?' + $'+flat.toLocaleString()+' in add-ons':'');
+    p.variable = (pick.ads?['ad budget']:[]);
+    p.includes = ['Market analysis and pricing strategy','Pre-listing advice on repairs and staging','Solar-lit yard sign','Professional photography','Paperwork, contracts and coordinating every party','Negotiation and appraisal help','Settlement review and attending closing'];
+
+    // pricing strategy
+    if(allHigh){ p.strat='Balanced'; p.price='Priced right at market. We fine-tune at your walkthrough.'; }
+    else if(S>=4 && M>=4){ p.strat='Sharp and polished'; p.price='Priced right at market, with full presentation to stand out in week one.'; }
+    else if(S>=4){ p.strat='Price to move'; p.price='Priced right at market so buyers act fast.'; }
+    else if(M>=4){ p.strat='Full value'; p.price='Priced at full market value, with no rush to take the first offer.'; }
+    else { p.strat='Market-matched'; p.price='Priced in line with recent nearby sales.'; }
+    p.conc = (S>=4) ? 'Closing-cost credit offered up front' : 'Closing-cost credit ready, used only if needed';
+
+    // extras based on situation
+    p.extra=[];
+    if(A.condition==='touch') p.extra.push('A short touch-up list with trusted local pros, finished before photos');
+    if(A.condition==='work') p.extra.push('A side-by-side look at selling as-is vs. fixing first, so you know which nets more');
+    if(A.occupancy==='lived') p.extra.push('A simple showing plan that works around your schedule');
+    if(A.occupancy==='partly') p.extra.push('Help deciding what stays for photos and what goes to storage');
+    if(E>=4) p.extra.push('We coordinate vendors, showings and paperwork, so you have fewer calls to make');
+    if(A.timeline==='soon') p.extra.push('A fast prep schedule to get you on the market in about 2 to 3 weeks');
+    if(A.timeline==='mid'||A.timeline==='later') p.extra.push('A prep timeline, so we list in the best season for your price');
+    if(A.hometype==='sfh-bsmt') p.extra.push('Your finished basement featured front and center, since it\'s space buyers would otherwise pay to finish');
+    if(A.hometype==='town') p.extra.push('Marketing aimed at first-time and move-down buyers');
+
+    p.both = M>=4 && S>=4;
+    p.exploring = A.timeline==='exploring';
+    return p;
+  }
+
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]});}
+  var DESC = {
+    base:'Market analysis and pricing strategy, advice on repairs and staging before you list, a solar-lit yard sign, professional photography, all paperwork and contracts, coordinating every party, negotiation, appraisal help, reviewing your settlement statement and attending closing.',
+    drone:'Aerial photos taken by a drone pilot. They show your home, the lot and what is nearby, like parks, trails and views.',
+    tour:'A 3D walkthrough buyers can explore online from a phone or computer. Great for out-of-town buyers, and the people who book showings already know they like the layout.',
+    floor:'A measured floor plan that shows the room layout and sizes. Most useful when the layout is a selling point. If your layout is unusual, I will give you a second opinion first.',
+    staging:'A professional stager temporarily replaces your furniture with hers, chosen to make each room look its best in photos and showings. Staged homes usually show better and draw stronger offers. Priced at 0.6% of the sale price.',
+    vstage:'Furniture and decor added digitally to your listing photos. A low-cost option that works best for empty homes.',
+    showcase:'A short video made from your listing photos, for social media and the listing.',
+    cinematic:'A professionally filmed and edited video of your home. Best for higher-end homes.',
+    ads:'Ads for your listing on Facebook and Instagram, shown to local buyers. You choose the budget.',
+    openhouse:'A big open house with $400 in advertising, catered food from a local restaurant and 15+ signs pointing buyers to your home.',
+    postcards:'1,000 postcards about your home mailed to targeted addresses, at $1.25 per card.',
+    storage:'Storage units at a facility you pick, in your name, with as many units as you need. I pay the bill until your home sells.',
+    cleaning:'Two professional cleanings: a deep clean before photos and a move-out clean after you leave.',
+    dumpster:'A dumpster delivered to your home and hauled away when you are done.'
+  };
+  function render(){
+    plan=buildPlan();
+    var M=plan.menu, keys=Object.keys(M).sort(function(a,b){return (plan.pick[b]?1:0)-(plan.pick[a]?1:0);});
+    var h='';
+    h+='<div class="plan"><p class="kick">Tailored to your needs</p><h4 id="ctlp-total"></h4><p class="rate2" id="ctlp-totnote"></p></div>';
+    function row(k){ return '<li><label class="ck"><input type="checkbox" data-add="'+k+'"'+(plan.pick[k]?' checked':'')+'><span class="nm"><strong>'+esc(M[k][0])+'</strong> &middot; '+esc(M[k][1])+'</span></label><details><summary>'+(plan.pick[k]?'What\'s this and why?':'What\'s this?')+'</summary><p>'+esc(DESC[k])+'</p>'+(plan.pick[k]?'<p class="whyme"><strong>Why it\'s recommended for you:</strong> '+esc(plan.why[k])+'</p>':'')+'</details></li>'; }
+    var rec=keys.filter(function(k){return plan.pick[k];}), oth=keys.filter(function(k){return !plan.pick[k];});
+    h+='<div class="sec"><h5>Recommended for you</h5><p class="hint" style="margin:0 0 4px">Uncheck anything you don\'t want. The total updates as you go.</p><ul class="svc"><li><label class="ck"><input type="checkbox" checked disabled><span class="nm"><strong>Base service</strong> &middot; 2.25%</span></label><details><summary>What\'s this?</summary><p>'+esc(DESC.base)+'</p></details></li>'+rec.map(row).join('')+'</ul></div>';
+    if(oth.length) h+='<details class="sec more"><summary>Add more services</summary><ul class="svc">'+oth.map(row).join('')+'</ul></details>';
+    h+='<div class="sec"><h5>Pricing: '+esc(plan.strat)+'</h5><p style="margin:0">'+esc(plan.price)+' '+esc(plan.conc)+'.</p></div>';
+    if(plan.both) h+='<div class="bm">Most money and a fast sale usually go together. Homes priced right at market get their best offers in the first two weeks.</div>';
+    h+='<div class="bm">Every plan is priced against nearby competition, including new builds and their incentives.</div>';
+    var box=document.getElementById('ctlp-result'); box.innerHTML=h;
+    box.querySelectorAll('[data-add]').forEach(function(c){ c.onchange=total; });
+    total();
+  }
+  function selected(){ return Array.prototype.slice.call(document.querySelectorAll('#ctlp [data-add]:checked')).map(function(c){return c.getAttribute('data-add');}); }
+  function total(){
+    var M=plan.menu, sel=selected(), flat=0, pct=2.25, ads=false;
+    sel.forEach(function(k){ flat+=M[k][2]; if(k==='staging') pct+=0.6; if(k==='ads') ads=true; });
+    plan.sel=sel;
+    plan.rate=pct.toFixed(2).replace(/0$/,'')+'%'+(flat?' + $'+flat.toLocaleString():'');
+    document.getElementById('ctlp-total').textContent=plan.rate;
+    document.getElementById('ctlp-totnote').textContent='Estimated fee'+(ads?', plus your ad budget':'')+'. Add-ons are paid at closing.';
+  }
+
+  // submit
+  var form=document.getElementById('ctlp-form');
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var err=document.getElementById('ctlp-err'); err.textContent='';
+    var f=new FormData(form);
+    if(!f.get('name')||!f.get('address')){ err.textContent='Please add your name and home address.'; return; }
+    if(!f.get('phone')&&!f.get('email')){ err.textContent='Please add a phone number or email so we can reach you.'; return; }
+    var data={ type:'Walkthrough request', name:f.get('name'), address:f.get('address'), phone:f.get('phone'), email:f.get('email'), besttime:'', notes:'',
+      money:A.money, speed:A.speed, ease:A.ease, timeline:A.timeline, condition:A.condition, occupancy:A.occupancy, hometype:A.hometype,
+      package:plan.sel.map(function(k){return plan.menu[k][0]+' ('+plan.menu[k][1]+')'}).join(' | '), rate:plan.rate+(plan.sel.indexOf('ads')>-1?' + ad budget':''), strategy:plan.strat, concession:plan.conc, extras:plan.extra.join(' | ') };
+    var body=new URLSearchParams(data);
+    var done=function(){ form.parentNode.querySelector('h3').hidden=true; form.parentNode.querySelector('.hint').hidden=true; form.hidden=true; document.getElementById('ctlp-ok').hidden=false; };
+    if(!SCRIPT_URL){ err.innerHTML='This form isn\'t connected yet. Please call or text <a href="tel:8019197574">801-919-7574</a>.'; return; }
+    var sent=false;
+    try{ sent=navigator.sendBeacon && navigator.sendBeacon(SCRIPT_URL, body); }catch(x){}
+    if(sent){ done(); return; }
+    fetch(SCRIPT_URL,{method:'POST',mode:'no-cors',body:body}).then(done).catch(function(){ err.innerHTML='Something went wrong. Please call or text <a href="tel:8019197574">801-919-7574</a>.'; });
+  });
+
+  go(1,true);
+})();
+</script>
+</div>
+
+</section>
+<section class="reviews" aria-label="Reviews">
+<h2>What clients say</h2>
+<div class="grid">
+<div class="review"><b>Todd Harward</b><div class="stars" aria-label="5 stars">★★★★★</div><p>Cole is very attentive and quick to respond or get the answers we need asap.</p></div>
+<div class="review"><b>Mitzi Dugan</b><div class="stars" aria-label="5 stars">★★★★★</div><p>Cole has been amazing to work with, very informative, productive and extremely helpful. Responds quickly and is super nice. I Highly recommend Cole Tanner.</p></div>
+<div class="review"><b>Crystal Calton</b><div class="stars" aria-label="5 stars">★★★★★</div><p>Cole is the absolute best! He always responds quickly to our questions and concerns and knows exactly how to answer them. If he doesn't have the answer right then he makes sure he finds it out as soon as possible. He is easy to get along with and you can tell he loves his job. If you need a realtor this is the guy. I would recommend him to anyone! Seriously, he is the best!</p></div>
+</div>
+</section>
+
+</main>
+<footer class="site-footer">
+<div>Cole Tanner</div>
+<div><a href="mailto:cole@easygoingrealtor.com">cole@EasyGoingRealtor.com</a></div>
+<div><a href="tel:8019197574">801-919-7574</a></div>
+<div class="bro">Verified Local LLC</div>
+</footer>
+</body>
+</html>

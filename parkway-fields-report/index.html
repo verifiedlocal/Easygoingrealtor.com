@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parkway Fields Market Report | Cole Tanner</title>
+<meta name="description" content="Parkway Fields home sales over the last 12 months: typical price, time to sell, new builds vs. resales and what is for sale now.">
+<link rel="icon" href="/img/ctre.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Oswald:wght@600;700&family=League+Gothic&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+<header class="site-header">
+<a class="logo" href="/" aria-label="Cole Tanner, home"><img src="/img/logo.png" alt="Verified Local, Cole Tanner, your Utah real estate broker" width="320" height="109"></a>
+<nav class="site-nav" aria-label="Main"><a href="/">Home</a><a href="/selling/">Selling</a><a href="/buying/">Buying</a></nav>
+</header>
+<main>
+<div id="pfr">
+<style>
+#pfr{--sky:#3a9ad9;--skyd:#1f6fa8;--ink:#111;--soft:#5b6670;--line:#dfe7ed;--bg:#f4f8fb;--card:#fff;
+  font:16px/1.55 Montserrat,system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:var(--bg);max-width:1000px;margin:0 auto}
+#pfr *{box-sizing:border-box;min-width:0}
+#pfr .w{padding:0 18px}
+#pfr .hero{background:#111;color:#fff;padding:26px 0 22px}
+#pfr .kick{font:700 12px Montserrat,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#9fd2f3;margin:0}
+#pfr h1{font:400 clamp(60px,17vw,112px)/.9 "League Gothic",Impact,sans-serif;text-transform:uppercase;margin:8px 0 4px;letter-spacing:.01em}
+#pfr h1 span{color:var(--sky)}
+#pfr .dates{color:#c9d5de;font-size:14px;margin:0 0 14px}
+#pfr .find{font-size:clamp(18px,4.6vw,22px);line-height:1.35;font-weight:600;margin:0 0 18px;max-width:40ch}
+#pfr .kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#pfr .kpi{background:#1c242b;border-radius:8px;padding:12px 14px}
+#pfr .kpi b{display:block;font:400 clamp(40px,11vw,54px)/1 "League Gothic",Impact,sans-serif;color:#fff}
+#pfr .kpi span{display:block;font-size:13.5px;font-weight:600;color:#9fd2f3;margin-top:4px}
+#pfr .kpi small{display:block;font-size:13px;color:#c9d5de;line-height:1.3;margin-top:2px}
+#pfr section{padding:26px 0 4px}
+#pfr h2{font:400 clamp(36px,9vw,48px)/.95 "League Gothic",Impact,sans-serif;text-transform:uppercase;margin:0 0 6px;letter-spacing:.01em}
+#pfr .lead{color:var(--soft);margin:0 0 14px;max-width:62ch}
+#pfr .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}
+#pfr .card h3{font-size:16px;margin:0 0 10px}
+#pfr .g2{display:grid;gap:14px}
+#pfr .fig{position:relative;height:220px}
+#pfr .fig svg{width:100%;height:100%;overflow:visible;display:block}
+#pfr svg text{font:600 12.5px Montserrat,sans-serif;fill:var(--soft)}
+#pfr svg .v{fill:var(--ink);font-weight:700}
+#pfr .tip{position:absolute;pointer-events:none;background:var(--ink);color:#fff;font-size:13px;font-weight:600;padding:6px 9px;border-radius:6px;white-space:nowrap;transform:translate(-50%,-120%);opacity:0;transition:opacity .15s}
+#pfr .note{font-size:13px;color:var(--soft);margin:8px 0 0}
+#pfr .rows{display:grid;gap:10px}
+#pfr .row{display:grid;grid-template-columns:8.4em minmax(0,1fr) auto;gap:10px;align-items:center;font-size:15px}
+#pfr .row .lb{font-weight:600;line-height:1.2}
+#pfr .row .lb small{display:block;font-weight:500;font-size:12.5px;color:var(--soft)}
+#pfr .track{height:14px;background:var(--line);border-radius:7px;overflow:hidden}
+#pfr .fill{height:100%;background:var(--sky);border-radius:0 4px 4px 0}
+#pfr .row .val{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+#pfr table{width:100%;border-collapse:collapse;font-size:15px}
+#pfr th,#pfr td{padding:10px 6px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}
+#pfr th:first-child,#pfr td:first-child{text-align:left}
+#pfr thead th{font-size:13px;color:var(--soft);font-weight:700}
+#pfr td.r{color:var(--skyd);font-weight:700}
+#pfr .call{border-left:4px solid var(--sky);background:var(--card);padding:10px 12px;border-radius:0 8px 8px 0;margin:14px 0 0;font-size:15.5px}
+#pfr .tips{display:grid;gap:12px}
+#pfr .tipc{border-radius:10px;padding:16px;background:var(--card);border:1px solid var(--line)}
+#pfr .tipc.dk{background:#111;color:#fff;border-color:#111}
+#pfr .tipc h3{margin:0 0 6px;font-size:17px}
+#pfr .tipc p{margin:0;font-size:15.5px}
+#pfr .big{font:400 54px/1 "League Gothic",Impact,sans-serif}
+#pfr .src{font-size:12.5px;color:var(--soft);padding:22px 0 26px;line-height:1.5}
+@media(min-width:760px){#pfr .kpis{grid-template-columns:repeat(4,minmax(0,1fr))}#pfr .g2{grid-template-columns:repeat(2,minmax(0,1fr))}#pfr .tips{grid-template-columns:repeat(3,minmax(0,1fr))}#pfr .fig{height:260px}}
+</style>
+
+<header class="hero"><div class="w">
+  <p class="kick">Market report &middot; Eagle Mountain, Utah</p>
+  <h1>Parkway <span>Fields</span></h1>
+  <p class="dates">Home sales from Dec 22, 2025 to Dec 21, 2026</p>
+  <p class="find">Prices held steady around $522K all year, and most homes sold within about a month.</p>
+  <div class="kpis">
+    <div class="kpi"><b>$522K</b><span>Typical sold price</span><small>Half sold for more, half for less</small></div>
+    <div class="kpi"><b>175</b><span>Homes sold</span><small>In the last 12 months</small></div>
+    <div class="kpi"><b>33 days</b><span>Typical time to sell</span><small>From listing to sold</small></div>
+    <div class="kpi"><b>99%</b><span>Of original price</span><small>Typical sale vs. first asking price</small></div>
+  </div>
+</div></header>
+
+<main class="w">
+
+  <section>
+    <h2>Prices this year</h2>
+    <p class="lead">Typical sold price every 3 months. Tap a dot for details.</p>
+    <div class="card">
+      <div class="fig" id="pfr-fig"><svg id="pfr-svg" role="img" aria-label="Typical sold price by quarter in 2026: $521K, $519K, $524K, then $532K"></svg><div class="tip" id="pfr-tip"></div></div>
+      <p class="note">Oct–Dec covers 26 sales through Dec 21, so it can move more than the others.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>New builds vs. resales</h2>
+    <p class="lead">Most sales here are new homes sold by builders. Owners reselling their homes got more per square foot, but took a little longer.</p>
+    <div class="card">
+      <table>
+        <thead><tr><th></th><th>New builds</th><th>Resales</th></tr></thead>
+        <tbody>
+          <tr><td>Homes sold</td><td>159</td><td class="r">16</td></tr>
+          <tr><td>Typical sold price</td><td>$522K</td><td class="r">$540K</td></tr>
+          <tr><td>Price per sq ft, after seller help</td><td>$151</td><td class="r">$161</td></tr>
+          <tr><td>Typical days to sell</td><td>31</td><td class="r">48</td></tr>
+          <tr><td>Seller helped with buyer costs</td><td>88%</td><td class="r">88%</td></tr>
+        </tbody>
+      </table>
+      <p class="note">Square feet include unfinished basements. Resales include 3 townhomes.</p>
+    </div>
+    <p class="call">Resales netted about 6% more per square foot than new builds, even after seller help. A finished yard, fence and no waiting on construction are worth something to buyers.</p>
+  </section>
+
+  <section>
+    <h2>What homes like yours sell for</h2>
+    <p class="lead">Typical sold price over the last 12 months.</p>
+    <div class="g2">
+      <div class="card"><h3>By bedrooms</h3><div class="rows" id="pfr-beds"></div><p class="note">Single-family homes. Townhomes sold for about $380K.</p></div>
+      <div class="card"><h3>By lot size</h3><div class="rows" id="pfr-lots"></div><p class="note">Single-family homes.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>How fast homes sold</h2>
+    <p class="lead">Time from listing to sold for all 175 sales. Most sold within 2 months.</p>
+    <div class="card"><div class="rows" id="pfr-dom"></div></div>
+  </section>
+
+  <section>
+    <h2>Seller help is normal</h2>
+    <div class="g2">
+      <div class="card"><div class="big">154 of 175</div><p style="margin:6px 0 0">sales included seller help toward the buyer's closing costs or rate. The typical amount was <strong>$15,000</strong>.</p></div>
+      <div class="card"><h3>How buyers paid</h3><div class="rows" id="pfr-pay"></div><p class="note">About 1 in 3 buyers used FHA, a low down payment loan.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>For sale right now</h2>
+    <div class="card">
+      <div class="big">27 homes</div>
+      <p style="margin:6px 0 10px">Asking prices run from <strong>$380K to $715K</strong>, with a typical price of <strong>$535K</strong>. 22 of the 27 are new builds.</p>
+      <p style="margin:0">At this year's pace, every home for sale would sell in <strong>about 2 months</strong>. Anything under 4 to 6 months usually still leans toward sellers.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>What this means for you</h2>
+    <div class="tips">
+      <div class="tipc dk"><h3>Thinking of selling?</h3><p>Price it right at market from day one, and plan for seller help. Buyers compare your home with new builds and their incentives, so overpriced homes sit.</p></div>
+      <div class="tipc"><h3>Staying put?</h3><p>Values held steady this year, and 175 sales show steady demand for Parkway Fields.</p></div>
+      <div class="tipc"><h3>Buying or moving up?</h3><p>With about 2 months of homes for sale, you have time to compare. Ask about seller help before you write an offer.</p></div>
+    </div>
+  </section>
+
+  <p class="src">Source: UtahRealEstate.com MLS data for Parkway Fields, pulled Dec 21, 2026. Includes 175 sold homes and 27 active listings. Typical means the median. Information is not guaranteed.</p>
+</main>
+
+<script>
+(function(){
+  function bars(id,rows,max){
+    var el=document.getElementById(id);
+    el.innerHTML=rows.map(function(r){return '<div class="row"><div class="lb">'+r[0]+(r[2]?'<small>'+r[2]+'</small>':'')+'</div><div class="track"><div class="fill" style="width:'+(r[1]/max*100).toFixed(1)+'%"></div></div><div class="val">'+r[3]+'</div></div>';}).join('');
+  }
+  bars('pfr-beds',[['3 bedrooms',470,'41 sales','$470K'],['4 bedrooms',524,'93 sales','$524K'],['5 bedrooms',592,'36 sales','$592K']],620);
+  bars('pfr-lots',[['Under 0.16 ac',500,'78 sales','$500K'],['0.16 to 0.20 ac',540,'41 sales','$540K'],['0.20 ac and up',590,'53 sales','$590K']],620);
+  bars('pfr-dom',[['Under 1 week',28,'','28'],['1 to 4 weeks',52,'','52'],['1 to 2 months',63,'','63'],['2 to 3 months',20,'','20'],['3+ months',12,'','12']],63);
+  bars('pfr-pay',[['Conventional',97,'','55%'],['FHA',61,'','35%'],['VA',9,'','5%'],['Cash',6,'','3%'],['Other',2,'','1%']],97);
+
+  // quarterly line
+  var D=[['Jan–Mar',521463,50],['Apr–Jun',518954,49],['Jul–Sep',523528,47],['Oct–Dec',532450,26]];
+  var svg=document.getElementById('pfr-svg'), fig=document.getElementById('pfr-fig'), tip=document.getElementById('pfr-tip');
+  var NS='http://www.w3.org/2000/svg';
+  function draw(){
+    var W=fig.clientWidth,H=fig.clientHeight,l=82,r=32,t=26,b=30;
+    svg.setAttribute('viewBox','0 0 '+W+' '+H); svg.innerHTML='';
+    var lo=500000,hi=540000, x=function(i){return l+(W-l-r)*(i/(D.length-1));}, y=function(v){return t+(H-t-b)*(1-(v-lo)/(hi-lo));};
+    function el(n,a,txt){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(txt)e.textContent=txt;svg.appendChild(e);return e;}
+    [500000,520000,540000].forEach(function(v){ el('line',{x1:l,x2:W-r,y1:y(v),y2:y(v),stroke:'#dfe7ed','stroke-width':1}); el('text',{x:l-34,y:y(v)+4,'text-anchor':'end'},'$'+v/1000+'K'); });
+    var d=D.map(function(p,i){return (i?'L':'M')+x(i)+' '+y(p[1]);}).join(' ');
+    el('path',{d:d,fill:'none',stroke:'#3a9ad9','stroke-width':2.5,'stroke-linejoin':'round'});
+    D.forEach(function(p,i){
+      el('text',{x:x(i),y:H-8,'text-anchor':'middle'},p[0]);
+      el('circle',{cx:x(i),cy:y(p[1]),r:6,fill:'#3a9ad9',stroke:'#fff','stroke-width':2});
+      el('text',{x:x(i),y:y(p[1])-12,'text-anchor':'middle','class':'v'},'$'+Math.round(p[1]/1000)+'K');
+      var hit=el('circle',{cx:x(i),cy:y(p[1]),r:22,fill:'transparent',style:'cursor:pointer'});
+      var show=function(){tip.textContent='$'+p[1].toLocaleString()+' · '+p[2]+' sales';tip.style.left=Math.min(Math.max(x(i),80),W-80)+'px';tip.style.top=y(p[1])+'px';tip.style.opacity=1;};
+      hit.addEventListener('mouseenter',show); hit.addEventListener('click',show); hit.addEventListener('mouseleave',function(){tip.style.opacity=0;});
+    });
+  }
+  draw(); window.addEventListener('resize',draw);
+})();
+</script>
+</div>
+
+</main>
+<footer class="site-footer">
+<div>Cole Tanner</div>
+<div><a href="mailto:cole@easygoingrealtor.com">cole@EasyGoingRealtor.com</a></div>
+<div><a href="tel:8019197574">801-919-7574</a></div>
+<div class="bro">Verified Local LLC</div>
+</footer>
+</body>
+</html>
