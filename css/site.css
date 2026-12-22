@@ -145,3 +145,19 @@ a:focus-visible,button:focus-visible{outline:3px solid #7cc4f0;outline-offset:3p
 .calc-list b{font-weight:600;white-space:nowrap}
 .calc-disc{max-width:1040px;margin:18px auto 0;text-align:center}
 .sell-hero .pill{margin-top:4px}
+.calc-out h3{display:flex;justify-content:space-between;gap:12px}
+.calc-out h3 span{color:#7cc4f0}
+.calc-out h3+.f-hint{margin:-4px 0 8px;font-size:12.5px}
+.tag{font-style:normal;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;background:#3d8ac7;color:#fff;border-radius:999px;padding:2px 8px;margin-left:6px;vertical-align:1px}
+.wrap-box{margin-top:16px;border-top:1px solid #d9e3ea;padding-top:12px}
+.fcard label.wrap-chk{font-weight:600;margin:0;align-items:flex-start}
+.wrap-chk input{margin-top:2px;flex:none}
+.wrap-learn{max-width:1040px;margin:28px auto 0;background:#fff;border-radius:12px;box-shadow:0 2px 14px rgba(0,0,0,.08);padding:26px 22px}
+.wrap-learn h2{margin:0 0 8px;font-size:24px;font-weight:600}
+.wrap-learn>p{margin:0 0 14px}
+.wrap-cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.wl-big{font-family:Oswald,Impact,sans-serif;font-size:34px;font-weight:600;color:#1f6fa8;margin:4px 0}
+.wl-sum{background:#eef6fc;border-left:4px solid #3d8ac7;border-radius:6px;padding:12px 14px;margin:16px 0}
+.wrap-pc{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:4px 20px}
+.wrap-pc h3{margin:6px 0 4px;font-size:17px}
+.wrap-pc ul{margin:0;padding-left:20px;line-height:1.6}

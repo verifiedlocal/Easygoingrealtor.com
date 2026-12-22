@@ -35,7 +35,7 @@
 <div class="money"><span>$</span><input id="c-credit" inputmode="numeric" value="0"></div>
 <p class="f-hint">Many Utah sellers and builders help pay closing costs. I'll negotiate this for you.</p>
 <details class="calc-more"><summary>Adjust the fee details</summary>
-<div class="loan-only"><label for="c-lender">Lender fees (% of loan)</label><input id="c-lender" inputmode="decimal" value="1"></div>
+<div class="loan-only"><label for="c-lender">Lender fees (% of loan)</label><input id="c-lender" inputmode="decimal" value="2.25"></div>
 <div class="two"><div class="loan-only"><label for="c-appr">Appraisal</label><div class="money"><span>$</span><input id="c-appr" inputmode="numeric" value="600"></div></div>
 <div><label for="c-insp">Home inspection</label><div class="money"><span>$</span><input id="c-insp" inputmode="numeric" value="500"></div></div></div>
 <label for="c-title">Title, escrow and recording</label>
@@ -43,6 +43,12 @@
 <div class="two"><div><label for="c-ins">Home insurance per year</label><div class="money"><span>$</span><input id="c-ins" inputmode="numeric" value="1,400"></div></div>
 <div><label for="c-tax">Property tax per year</label><div class="money"><span>$</span><input id="c-tax" inputmode="numeric" value="2,900"></div></div></div>
 </details>
+<div class="loan-only wrap-box">
+<label class="chk wrap-chk"><input type="checkbox" id="c-wrap"> Cover my closing costs with a slightly higher rate</label>
+<p class="f-hint">Called a lender credit. It's the usual way to fold closing costs into your loan when you buy.</p>
+<div id="wrap-opts" hidden><label for="c-bump">Rate increase (%)</label><input id="c-bump" inputmode="decimal" value="0.5">
+<p class="f-hint">Your lender sets how much credit each rate gives. 0.5% is a rough guess.</p></div>
+</div>
 </div>
 <div class="fcard calc-out" aria-live="polite">
 <p class="calc-k">Estimated cash to close</p>
@@ -51,12 +57,26 @@
 <div><span>Down payment</span><b id="o-down">$0</b></div>
 <div><span>Closing costs</span><b id="o-cc">$0</b></div>
 <div class="neg"><span>Seller credit</span><b id="o-credit">$0</b></div>
+<div class="neg" id="o-lc-row" hidden><span>Lender credit</span><b id="o-lc">$0</b></div>
 </div>
-<h3>Closing costs breakdown</h3>
-<ul class="calc-list" id="o-list"></ul>
+<div id="o-list"></div>
 <p class="f-hint" id="o-note"></p>
 <a class="pill" href="/buying/start/#plan">Get my buyer game plan</a>
 </div>
+</div>
+<div class="wrap-learn loan-only" id="wrap-learn">
+<h2>Should you fold closing costs into your loan?</h2>
+<p>Instead of paying closing costs in cash, you can take a slightly higher interest rate and have your lender cover them. Here's how it compares for your numbers.</p>
+<div class="wrap-cmp">
+<div class="fee"><b>Pay costs up front</b><p class="wl-big" id="w-a-pay">$0/mo</p><p>Cash to close: <b id="w-a-cash">$0</b></p></div>
+<div class="fee"><b>Higher rate covers costs</b><p class="wl-big" id="w-b-pay">$0/mo</p><p>Cash to close: <b id="w-b-cash">$0</b></p></div>
+</div>
+<p class="wl-sum" id="w-sum"></p>
+<div class="wrap-pc">
+<div><h3>Pros</h3><ul><li>Keep more cash for moving, furniture or savings</li><li>Buy sooner, without saving for closing costs</li><li>Smart if you plan to sell or refinance in a few years</li></ul></div>
+<div><h3>Cons</h3><ul><li>Higher monthly payment for the life of the loan</li><li>Costs more in total if you keep the loan a long time</li><li>Not every loan qualifies, and the credit amount varies by lender</li></ul></div>
+</div>
+<p class="f-hint">Payments shown are principal and interest only. Taxes and insurance are not included.</p>
 </div>
 <p class="f-hint calc-disc">This is an estimate, not a loan offer. Your lender's Loan Estimate shows your exact costs. Earnest money is part of your down payment, not an extra cost.</p>
 </section>
@@ -72,37 +92,56 @@
   function num(id){var v=parseFloat(String($(id).value).replace(/[^0-9.]/g,''));return isNaN(v)?0:v}
   function usd(n){return (n<0?'-':'')+'$'+Math.round(Math.abs(n)).toLocaleString('en-US')}
   function fmt(el){var v=String(el.value).replace(/[^0-9]/g,'');el.value=v?Number(v).toLocaleString('en-US'):''}
+  function pmt(loan,rate){var r=rate/100/12,n=360;return r?loan*r/(1-Math.pow(1+r,-n)):loan/n}
+  function row(i){return '<li><span>'+i[0]+(i[2]?' <em class="tag">Optional</em>':'')+'</span><b>'+usd(i[1])+'</b></li>'}
   function calc(){
     var type=$('c-type').value, cash=type==='cash', price=num('c-price');
     document.querySelectorAll('.loan-only').forEach(function(e){e.hidden=cash});
-    var downPct=cash?100:Math.min(num('c-down'),100), down=price*downPct/100, loan=price-down;
-    var items=[];
+    var downPct=cash?100:Math.min(num('c-down'),100), down=price*downPct/100, loan=price-down, rate=num('c-rate');
+    var before=[], at=[];
+    if(!cash) before.push(['Appraisal',num('c-appr')]);
+    before.push(['Home inspection',num('c-insp'),true]);
+    if(!cash) at.push(['Lender fees',loan*num('c-lender')/100]);
+    at.push(['Title, escrow and recording',num('c-title')]);
+    at.push(['First year of home insurance',num('c-ins')]);
     if(!cash){
-      items.push(['Lender fees',loan*num('c-lender')/100]);
-      items.push(['Appraisal',num('c-appr')]);
+      at.push(['Property tax reserve (3 months)',num('c-tax')/4]);
+      at.push(['Prepaid interest (about 15 days)',loan*rate/100/365*15]);
     }
-    items.push(['Home inspection',num('c-insp')]);
-    items.push(['Title, escrow and recording',num('c-title')]);
-    items.push(['First year of home insurance',num('c-ins')]);
-    if(!cash){
-      items.push(['Property tax reserve (3 months)',num('c-tax')/4]);
-      items.push(['Prepaid interest (about 15 days)',loan*num('c-rate')/100/365*15]);
-    }
-    var cc=items.reduce(function(s,i){return s+i[1]},0);
-    var credit=Math.min(num('c-credit'),cc);
+    var sum=function(a){return a.reduce(function(s,i){return s+i[1]},0)};
+    var cb=sum(before), ca=sum(at), cc=cb+ca;
+    var credit=Math.min(num('c-credit'),ca);
+    var leftAt=ca-credit;
+    var wrap=!cash&&$('c-wrap').checked; $('wrap-opts').hidden=!wrap;
+    var lc=wrap?leftAt:0;
     $('o-down').textContent=usd(down);
     $('o-cc').textContent=usd(cc);
     $('o-credit').textContent=credit?'-'+usd(credit):'$0';
-    $('o-cash').textContent=usd(down+cc-credit);
-    $('o-list').innerHTML=items.map(function(i){return '<li><span>'+i[0]+'</span><b>'+usd(i[1])+'</b></li>'}).join('');
+    $('o-lc-row').hidden=!wrap; $('o-lc').textContent='-'+usd(lc);
+    $('o-cash').textContent=usd(down+cc-credit-lc);
+    $('o-list').innerHTML='<h3>Paid before closing <span>'+usd(cb)+'</span></h3><p class="f-hint">Usually paid during your contract, before closing day.</p><ul class="calc-list">'+before.map(row).join('')+
+      '</ul><h3>Paid at closing <span>'+usd(ca)+'</span></h3><p class="f-hint">Paid on closing day. Seller and lender credits can cover these.</p><ul class="calc-list">'+at.map(row).join('')+'</ul>';
     var note='Closing costs come to about '+(price?(cc/price*100).toFixed(1):0)+'% of the price.';
-    if(num('c-credit')>cc) note+=' A seller credit can only cover closing costs, so it is capped at '+usd(cc)+'.';
+    if(num('c-credit')>ca) note+=' A seller credit can only cover costs paid at closing, so it is capped at '+usd(ca)+'.';
     if(type==='fha'||type==='va') note+=' '+(type==='fha'?'FHA':'VA')+' loans have an upfront fee that is usually added to the loan, so it is not counted here.';
     $('o-note').textContent=note;
+    if(!cash){
+      var bump=num('c-bump'), pa=pmt(loan,rate), pb=pmt(loan,rate+bump), diff=pb-pa;
+      var cashA=down+cc-credit, cashB=cashA-leftAt;
+      $('w-a-pay').textContent=usd(pa)+'/mo'; $('w-b-pay').textContent=usd(pb)+'/mo';
+      $('w-a-cash').textContent=usd(cashA); $('w-b-cash').textContent=usd(cashB);
+      var t;
+      if(leftAt<=0) t='Your seller credit already covers your costs at closing, so there is nothing left to fold in.';
+      else if(diff<=0) t='Add a rate increase to compare.';
+      else { var m=leftAt/diff, y=m/12;
+        t='You keep '+usd(leftAt)+' in your pocket now and pay '+usd(diff)+' more each month. You break even in about '+(y>=1?y.toFixed(1)+' years':Math.round(m)+' months')+
+          '. If you expect to keep this loan longer than that, paying up front usually costs less. If you might sell or refinance sooner, the higher rate can come out ahead.'; }
+      $('w-sum').textContent=t;
+    }
   }
   $('c-type').addEventListener('change',function(){$('c-down').value=DOWN[this.value];calc()});
-  document.querySelectorAll('.calc input').forEach(function(el){
-    el.addEventListener('input',calc);
+  document.querySelectorAll('.calc input,.wrap-box input').forEach(function(el){
+    el.addEventListener('input',calc); el.addEventListener('change',calc);
     if(el.closest('.money')) el.addEventListener('blur',function(){fmt(el)});
   });
   calc();
