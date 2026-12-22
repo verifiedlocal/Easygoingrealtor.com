@@ -49,6 +49,15 @@ a:focus-visible,button:focus-visible{outline:3px solid #7cc4f0;outline-offset:3p
 .card.black{background:url(/img/marble-black.jpg) center/cover;align-items:flex-start;padding-top:34px}
 @media(max-width:600px){.card,.card.slats{font-size:34px}}
 
+/* Buying tools */
+.buy{background:#000;padding:56px max(24px,calc((100% - 1240px) / 2)) 80px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.buy-card{background:#141414;border:1px solid #2a2a2a;border-radius:14px;padding:28px 24px;color:#fff;display:flex;flex-direction:column;align-items:flex-start}
+.buy-card .ico{width:52px;height:52px;border-radius:50%;background:#3d8ac7;display:flex;align-items:center;justify-content:center}
+.buy-card svg{width:26px;height:26px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.buy-card h2{margin:16px 0 8px;font-size:21px;font-weight:600}
+.buy-card p{margin:0 0 22px;color:#c9d5de;font-size:15.5px;line-height:1.5;flex:1}
+.buy-card .pill{width:auto;padding:0 24px;height:48px;font-size:17px}
+
 /* Reviews */
 .reviews{background:#3550b5;padding:72px 24px 88px}
 .reviews h2{max-width:860px;margin:0 auto 28px;color:#fff;font-weight:500;font-size:34px}
@@ -61,6 +70,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #7cc4f0;outline-offset:3p
 /* Selling intro */
 .sell-hero{background:linear-gradient(rgba(0,0,0,.24),rgba(0,0,0,.24)),url(/img/wood.jpg) center/cover;padding:64px 24px 60px;text-align:center;color:#fff}
 .sell-hero h1{margin:0;font-family:Oswald,Impact,sans-serif;font-weight:600;font-size:clamp(44px,8vw,76px);line-height:1.05}
+.sell-hero .pill{width:auto;padding:0 28px}
 .sell-hero p{max-width:40ch;margin:18px auto 30px;font-size:clamp(17px,2.4vw,20px);line-height:1.5;font-weight:500;text-shadow:0 1px 3px rgba(0,0,0,.45)}
 .diff{background:#000;color:#fff;padding:44px 24px;display:flex;flex-wrap:wrap;justify-content:center;gap:28px 40px}
 .diff-item{flex:1 1 240px;max-width:320px}
