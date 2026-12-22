@@ -12,6 +12,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #7cc4f0;outline-offset:3p
 .site-nav{display:flex;gap:26px;flex-wrap:wrap}
 .site-nav a{color:#fff;text-decoration:none;font-size:15px}
 .site-nav a:hover,.site-nav a[aria-current=page]{color:#7cc4f0}
+@media(max-width:600px){.site-header{flex-direction:column;justify-content:center;text-align:center;padding:32px 20px 24px;gap:16px}.site-header .logo{display:block;margin:0 auto}.site-nav{justify-content:center}}
 
 /* Home hero */
 .hero{background:linear-gradient(rgba(0,0,0,.24),rgba(0,0,0,.24)),url(/img/wood.jpg) center/cover;padding:64px 24px 56px;text-align:center}
