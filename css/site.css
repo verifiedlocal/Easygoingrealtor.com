@@ -185,6 +185,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #7cc4f0;outline-offset:3p
 /* Listings */
 .gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
 .gal>*{flex:0 0 100%;min-width:0;scroll-snap-align:center;margin:0}
+.lst .gal img{aspect-ratio:16/9}
 .gal:focus-visible{outline:3px solid #7cc4f0}
 .gh{margin:0;padding:8px 22px;background:#111;color:#fff;font-size:14px}
 .life{background:#000;color:#fff;padding:48px 0 52px}
@@ -193,9 +194,9 @@ a:focus-visible,button:focus-visible{outline:3px solid #7cc4f0;outline-offset:3p
 .life figure{flex:0 0 min(84%,560px);scroll-snap-align:start}
 .life img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:10px}
 .life figcaption{margin-top:8px}
-.lsts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:24px;max-width:1240px;margin:0 auto;padding:40px 16px}
+.lsts{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;max-width:1240px;margin:0 auto;padding:40px 16px}
 .lst{background:#fff;color:#111;border-radius:12px;overflow:hidden;box-shadow:0 2px 14px rgba(0,0,0,.12);text-decoration:none;display:flex;flex-direction:column;scroll-margin-top:16px}
-.lst img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;background:#d9e3ea}
+.lst img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:#d9e3ea}
 .lb{padding:20px 22px 24px;display:flex;flex-direction:column;flex:1}
 .lb b{font-size:27px;line-height:1.2}
 .lb h2{margin:4px 0;font-size:20px;font-weight:600}
@@ -206,5 +207,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #7cc4f0;outline-offset:3p
 .lfine{max-width:900px;margin:0 auto;padding:32px 20px 0;font-size:13px;color:#5b6670;text-align:center}
 .feat{background:#f4f8fb;padding:56px 0 60px;text-align:center}
 .feat h2{margin:0;font-family:Oswald,Impact,sans-serif;font-weight:600;font-size:clamp(32px,6vw,44px)}
-.feat .lsts{text-align:left;padding:28px 16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.feat .lsts{text-align:left;padding:28px 16px}
+@media(min-width:700px){.lsts,.feat .lsts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1100px){.feat .lsts{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .feat .pill{background:#2f78b3}
