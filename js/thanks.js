@@ -5,7 +5,7 @@
     'Buyer game plan request': 'game-plan', 'Listing alerts request': 'listing-alerts'
   };
   window.egrThanks = function (data) {
-    try { sessionStorage.setItem('egr-request', JSON.stringify(data)); } catch (e) {}
+    try { sessionStorage.setItem('egr-request', JSON.stringify(data)); sessionStorage.setItem('egr-lead', data.type); } catch (e) {}
     location.href = '/thank-you/#' + (KINDS[data.type] || 'request');
   };
 
