@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Closing Costs Calculator | Cole Tanner</title>
+<meta name="description" content="Estimate your closing costs and cash to close when buying a home in Utah.">
+<link rel="icon" href="/img/ctre.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Oswald:wght@600;700&family=League+Gothic&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+<header class="site-header">
+<a class="logo" href="/" aria-label="Cole Tanner, home"><img src="/img/logo.png" alt="Verified Local, Cole Tanner, your Utah real estate broker" width="320" height="109"></a>
+<nav class="site-nav" aria-label="Main"><a href="/">Home</a><a href="/selling/">Selling</a><a href="/buying/" aria-current="page">Buying</a></nav>
+</header>
+<main>
+<section class="sell-hero">
+<h1>Closing costs calculator</h1>
+<p>See about how much cash you'll need to buy. Change any number to fit your situation.</p>
+</section>
+<section class="page-band"><div class="calc">
+<div class="fcard calc-in">
+<h2>Your home</h2>
+<label for="c-price">Home price</label>
+<div class="money"><span>$</span><input id="c-price" inputmode="numeric" value="525,000"></div>
+<label for="c-type">Loan type</label>
+<select id="c-type"><option value="conv">Conventional</option><option value="fha">FHA</option><option value="va">VA</option><option value="cash">Paying cash</option></select>
+<div class="loan-only">
+<div class="two"><div><label for="c-down">Down payment (%)</label><input id="c-down" inputmode="decimal" value="5"></div>
+<div><label for="c-rate">Interest rate (%)</label><input id="c-rate" inputmode="decimal" value="6.25"></div></div>
+</div>
+<label for="c-credit">Seller or builder credit</label>
+<div class="money"><span>$</span><input id="c-credit" inputmode="numeric" value="0"></div>
+<p class="f-hint">Many Utah sellers and builders help pay closing costs. I'll negotiate this for you.</p>
+<details class="calc-more"><summary>Adjust the fee details</summary>
+<div class="loan-only"><label for="c-lender">Lender fees (% of loan)</label><input id="c-lender" inputmode="decimal" value="1"></div>
+<div class="two"><div class="loan-only"><label for="c-appr">Appraisal</label><div class="money"><span>$</span><input id="c-appr" inputmode="numeric" value="600"></div></div>
+<div><label for="c-insp">Home inspection</label><div class="money"><span>$</span><input id="c-insp" inputmode="numeric" value="500"></div></div></div>
+<label for="c-title">Title, escrow and recording</label>
+<div class="money"><span>$</span><input id="c-title" inputmode="numeric" value="1,800"></div>
+<div class="two"><div><label for="c-ins">Home insurance per year</label><div class="money"><span>$</span><input id="c-ins" inputmode="numeric" value="1,400"></div></div>
+<div><label for="c-tax">Property tax per year</label><div class="money"><span>$</span><input id="c-tax" inputmode="numeric" value="2,900"></div></div></div>
+</details>
+</div>
+<div class="fcard calc-out" aria-live="polite">
+<p class="calc-k">Estimated cash to close</p>
+<p class="calc-big" id="o-cash">$0</p>
+<div class="calc-sum">
+<div><span>Down payment</span><b id="o-down">$0</b></div>
+<div><span>Closing costs</span><b id="o-cc">$0</b></div>
+<div class="neg"><span>Seller credit</span><b id="o-credit">$0</b></div>
+</div>
+<h3>Closing costs breakdown</h3>
+<ul class="calc-list" id="o-list"></ul>
+<p class="f-hint" id="o-note"></p>
+<a class="pill" href="/buying/start/#plan">Get my buyer game plan</a>
+</div>
+</div>
+<p class="f-hint calc-disc">This is an estimate, not a loan offer. Your lender's Loan Estimate shows your exact costs. Earnest money is part of your down payment, not an extra cost.</p>
+</section>
+<section class="cta-band">
+<h2>Ready when you are.</h2>
+<p>No pressure. Tell me where you're at, and I'll help you figure out the next step.</p>
+<div class="cta-btns"><a class="pill" href="/buying/start/#plan">Get my buyer game plan</a><a class="pill ghost" href="tel:8019197574">Call or text 801-919-7574</a></div>
+</section>
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  var DOWN={conv:5,fha:3.5,va:0,cash:100};
+  function num(id){var v=parseFloat(String($(id).value).replace(/[^0-9.]/g,''));return isNaN(v)?0:v}
+  function usd(n){return (n<0?'-':'')+'$'+Math.round(Math.abs(n)).toLocaleString('en-US')}
+  function fmt(el){var v=String(el.value).replace(/[^0-9]/g,'');el.value=v?Number(v).toLocaleString('en-US'):''}
+  function calc(){
+    var type=$('c-type').value, cash=type==='cash', price=num('c-price');
+    document.querySelectorAll('.loan-only').forEach(function(e){e.hidden=cash});
+    var downPct=cash?100:Math.min(num('c-down'),100), down=price*downPct/100, loan=price-down;
+    var items=[];
+    if(!cash){
+      items.push(['Lender fees',loan*num('c-lender')/100]);
+      items.push(['Appraisal',num('c-appr')]);
+    }
+    items.push(['Home inspection',num('c-insp')]);
+    items.push(['Title, escrow and recording',num('c-title')]);
+    items.push(['First year of home insurance',num('c-ins')]);
+    if(!cash){
+      items.push(['Property tax reserve (3 months)',num('c-tax')/4]);
+      items.push(['Prepaid interest (about 15 days)',loan*num('c-rate')/100/365*15]);
+    }
+    var cc=items.reduce(function(s,i){return s+i[1]},0);
+    var credit=Math.min(num('c-credit'),cc);
+    $('o-down').textContent=usd(down);
+    $('o-cc').textContent=usd(cc);
+    $('o-credit').textContent=credit?'-'+usd(credit):'$0';
+    $('o-cash').textContent=usd(down+cc-credit);
+    $('o-list').innerHTML=items.map(function(i){return '<li><span>'+i[0]+'</span><b>'+usd(i[1])+'</b></li>'}).join('');
+    var note='Closing costs come to about '+(price?(cc/price*100).toFixed(1):0)+'% of the price.';
+    if(num('c-credit')>cc) note+=' A seller credit can only cover closing costs, so it is capped at '+usd(cc)+'.';
+    if(type==='fha'||type==='va') note+=' '+(type==='fha'?'FHA':'VA')+' loans have an upfront fee that is usually added to the loan, so it is not counted here.';
+    $('o-note').textContent=note;
+  }
+  $('c-type').addEventListener('change',function(){$('c-down').value=DOWN[this.value];calc()});
+  document.querySelectorAll('.calc input').forEach(function(el){
+    el.addEventListener('input',calc);
+    if(el.closest('.money')) el.addEventListener('blur',function(){fmt(el)});
+  });
+  calc();
+})();
+</script>
+</main>
+<footer class="site-footer">
+<div>Cole Tanner</div>
+<div><a href="mailto:cole@easygoingrealtor.com">cole@EasyGoingRealtor.com</a></div>
+<div><a href="tel:8019197574">801-919-7574</a></div>
+<div class="bro">Verified Local LLC</div>
+</footer>
+</body>
+</html>

@@ -123,3 +123,25 @@ a:focus-visible,button:focus-visible{outline:3px solid #7cc4f0;outline-offset:3p
 .fee p{margin:6px 0 0;color:#333}
 .buy-card .more{margin:-10px 0 0;flex:0}
 .buy-card .more a{color:#7cc4f0}
+
+/* Closing costs calculator */
+.calc{max-width:1040px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;align-items:start}
+.calc .fcard{max-width:none;margin:0}
+.money{position:relative}
+.money span{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:#5b6670}
+.money input{padding-left:26px}
+.calc-more{margin-top:16px;border-top:1px solid #d9e3ea;padding-top:12px}
+.calc-more summary{cursor:pointer;font-weight:600;color:#1f6fa8;min-height:32px;display:flex;align-items:center}
+.calc-out{background:#000;color:#fff}
+.calc-out .f-hint{color:#b9c3cb}
+.calc-k{margin:0;font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:#7cc4f0;font-weight:600}
+.calc-big{margin:2px 0 16px;font-family:Oswald,Impact,sans-serif;font-weight:600;font-size:clamp(46px,9vw,62px);line-height:1.05}
+.calc-sum{display:grid;gap:8px;padding:14px 0;border-top:1px solid #333;border-bottom:1px solid #333}
+.calc-sum div,.calc-list li{display:flex;justify-content:space-between;gap:12px}
+.calc-sum .neg b{color:#7cc4f0}
+.calc-out h3{margin:18px 0 8px;font-size:17px;font-weight:600}
+.calc-list{list-style:none;margin:0;padding:0;display:grid;gap:7px;font-size:15px}
+.calc-list span{color:#d6dde3}
+.calc-list b{font-weight:600;white-space:nowrap}
+.calc-disc{max-width:1040px;margin:18px auto 0;text-align:center}
+.sell-hero .pill{margin-top:4px}
