@@ -25,9 +25,9 @@
         } else { val = el.value; }
         if (val && val.trim()) notes.push(label + ': ' + val.trim());
       });
-      send({ type: form.getAttribute('data-type'), name: f.get('name'), phone: f.get('phone') || '', email: f.get('email') || '',
-             address: f.get('area') || '', notes: notes.join(' | ') },
-        function () { form.hidden = true; form.parentNode.querySelector('.f-ok').hidden = false; },
+      var data = { type: form.getAttribute('data-type'), name: f.get('name'), phone: f.get('phone') || '', email: f.get('email') || '',
+             address: f.get('area') || '', notes: notes.join(' | ') };
+      send(data, function () { window.egrThanks(data); },
         function (m) { err.innerHTML = m; });
     });
   });

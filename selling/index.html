@@ -16,8 +16,9 @@
 <link rel="icon" href="/img/ctre.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Oswald:wght@600;700&family=League+Gothic&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/site.css?v=2">
+<link rel="stylesheet" href="/css/site.css?v=3">
 <script src="/js/config.js?v=2"></script>
+<script src="/js/thanks.js"></script>
 </head>
 <body>
 <header class="site-header">
@@ -158,12 +159,7 @@
           <p class="err" id="ctlp-rerr"></p>
           <button class="btn" type="submit" style="width:100%">Send me my report</button>
         </form>
-        <p id="ctlp-rok" hidden><strong>Thanks!</strong> Your report is on its way, usually within a day or two.</p>
       </div>
-    </div>
-    <div class="ok" id="ctlp-ok" hidden>
-      <h3>Got it, thank you!</h3>
-      <p>We'll reach out soon. Want to talk sooner? Call or text <a href="tel:8019197574">801-919-7574</a>.</p>
     </div>
     <p class="fine">Estimates only. Final terms are set in a written listing agreement. Commissions are negotiable. Buyer's agent pay, if any, is separate.</p>
   </div>
@@ -190,8 +186,8 @@
     e.preventDefault(); var err=$('ctlp-rerr'); err.textContent='';
     var addr=$('ctlp-raddr').value.trim(), em=$('ctlp-remail').value.trim();
     if(!addr||!em){ err.textContent='Please add your address and email.'; return; }
-    send({type:'Value report request', address:addr, email:em, money:A.money, speed:A.speed, ease:A.ease, condition:A.condition, occupancy:A.occupancy},
-      function(){ $('ctlp-rform').hidden=true; $('ctlp-rok').hidden=false; },
+    var data={type:'Value report request', address:addr, email:em, money:A.money, speed:A.speed, ease:A.ease, condition:A.condition, occupancy:A.occupancy};
+    send(data, function(){ window.egrThanks(data); },
       function(m){ err.innerHTML=m; });
   });
 
@@ -346,7 +342,7 @@
       money:A.money, speed:A.speed, ease:A.ease, timeline:A.timeline, condition:A.condition, occupancy:A.occupancy, hometype:A.hometype,
       package:plan.sel.map(function(k){return plan.menu[k][0]+' ('+plan.menu[k][1]+')'}).join(' | '), rate:plan.rate+(plan.sel.indexOf('ads')>-1?' + ad budget':''), strategy:plan.strat, concession:plan.conc, extras:plan.extra.join(' | ') };
     var body=new URLSearchParams(data);
-    var done=function(){ form.parentNode.querySelector('h3').hidden=true; form.parentNode.querySelector('.hint').hidden=true; form.hidden=true; document.getElementById('ctlp-ok').hidden=false; };
+    var done=function(){ window.egrThanks(data); };
     if(!SCRIPT_URL){ err.innerHTML='This form isn\'t connected yet. Please call or text <a href="tel:8019197574">801-919-7574</a>.'; return; }
     var sent=false;
     try{ sent=navigator.sendBeacon && navigator.sendBeacon(SCRIPT_URL, body); }catch(x){}
