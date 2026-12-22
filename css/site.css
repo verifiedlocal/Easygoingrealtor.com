@@ -58,6 +58,16 @@ a:focus-visible,button:focus-visible{outline:3px solid #7cc4f0;outline-offset:3p
 .review .stars{color:#e8a600;letter-spacing:2px;margin:6px 0 8px}
 .review p{margin:0;font-size:17px;line-height:1.45;color:#222}
 
+/* Selling intro */
+.sell-hero{background:linear-gradient(rgba(0,0,0,.24),rgba(0,0,0,.24)),url(/img/wood.jpg) center/cover;padding:64px 24px 60px;text-align:center;color:#fff}
+.sell-hero h1{margin:0;font-family:Oswald,Impact,sans-serif;font-weight:600;font-size:clamp(44px,8vw,76px);line-height:1.05}
+.sell-hero p{max-width:40ch;margin:18px auto 30px;font-size:clamp(17px,2.4vw,20px);line-height:1.5;font-weight:500;text-shadow:0 1px 3px rgba(0,0,0,.45)}
+.diff{background:#000;color:#fff;padding:44px 24px;display:flex;flex-wrap:wrap;justify-content:center;gap:28px 40px}
+.diff-item{flex:1 1 240px;max-width:320px}
+.diff .num{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;background:#3d8ac7;font-weight:700;font-size:17px}
+.diff h2{margin:12px 0 6px;font-size:20px;font-weight:600}
+.diff p{margin:0;color:#c9d5de;font-size:15.5px;line-height:1.5}
+
 /* Page intro on inner pages */
 .page-band{background:#f4f8fb;padding:40px 16px 64px}
 
