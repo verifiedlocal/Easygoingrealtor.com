@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Get Listing Alerts | Cole Tanner</title>
+<meta name="description" content="Get new Utah listings and price drops that match what you want, sent to you as soon as they hit the market.">
+<link rel="icon" href="/img/ctre.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Oswald:wght@600;700&family=League+Gothic&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/site.css">
+<script src="/js/config.js"></script>
+</head>
+<body>
+<header class="site-header">
+<a class="logo" href="/" aria-label="Cole Tanner, home"><img src="/img/logo.png" alt="Verified Local, Cole Tanner, your Utah real estate broker" width="320" height="109"></a>
+<nav class="site-nav" aria-label="Main"><a href="/">Home</a><a href="/selling/">Selling</a><a href="/buying/" aria-current="page">Buying</a></nav>
+</header>
+<main>
+<section class="sell-hero">
+<h1>Be the first to know.</h1>
+<p>New listings and price drops that match what you want, sent to you the moment they hit the market.</p>
+</section>
+<section class="page-band"><div class="fcard">
+<h2>Set up your listing alerts</h2>
+<p class="f-lead">Tell me what you want. I'll set up your alerts, and you'll hear about new homes and price drops as soon as they happen.</p>
+<form data-egr-form data-type="Listing alerts request" novalidate>
+<label for="a-area">Cities or neighborhoods</label>
+<input id="a-area" name="area" data-note="Areas" placeholder="For example, Eagle Mountain, Saratoga Springs">
+<div class="two"><div><label for="a-min">Lowest price</label><input id="a-min" data-note="Min price" inputmode="numeric" placeholder="$"></div>
+<div><label for="a-max">Highest price</label><input id="a-max" data-note="Max price" inputmode="numeric" placeholder="$"></div></div>
+<div class="two"><div><label for="a-beds">Bedrooms (at least)</label><select id="a-beds" data-note="Beds"><option>Any</option><option>2+</option><option>3+</option><option>4+</option><option>5+</option></select></div>
+<div><label for="a-baths">Bathrooms (at least)</label><select id="a-baths" data-note="Baths"><option>Any</option><option>1+</option><option>2+</option><option>3+</option></select></div></div>
+<fieldset data-note="Home types"><legend>Home types</legend>
+<label class="chk"><input type="checkbox" value="Single-family" checked> Single-family</label>
+<label class="chk"><input type="checkbox" value="Townhome"> Townhome</label>
+<label class="chk"><input type="checkbox" value="New construction"> New construction</label>
+<label class="chk"><input type="checkbox" value="Land"> Land</label>
+</fieldset>
+<label for="a-must">Must-haves (optional)</label>
+<textarea id="a-must" data-note="Must-haves" placeholder="Big yard, RV parking, basement, home office..."></textarea>
+<div class="two"><div><label for="a-name">Name</label><input id="a-name" name="name" autocomplete="name"></div>
+<div><label for="a-phone">Phone</label><input id="a-phone" name="phone" type="tel" autocomplete="tel"></div></div>
+<label for="a-email">Email</label><input id="a-email" name="email" type="email" autocomplete="email">
+<p class="f-hint">Alerts come by email, so please add one if you can.</p>
+<p class="f-err" aria-live="polite"></p>
+<button class="pill" type="submit">Start my alerts</button>
+</form>
+<div class="f-ok" hidden><h2>You're all set!</h2><p>I'll set up your alerts and send the first matches soon. Questions? Call or text <a href="tel:8019197574">801-919-7574</a>.</p></div>
+</div></section>
+<section class="cta-band">
+<h2>Ready when you are.</h2>
+<p>No pressure. Tell me where you're at, and I'll help you figure out the next step.</p>
+<div class="cta-btns"><a class="pill" href="/buying/start/#plan">Get my buyer game plan</a><a class="pill ghost" href="tel:8019197574">Call or text 801-919-7574</a></div>
+</section>
+</main>
+<footer class="site-footer">
+<div>Cole Tanner</div>
+<div><a href="mailto:cole@easygoingrealtor.com">cole@EasyGoingRealtor.com</a></div>
+<div><a href="tel:8019197574">801-919-7574</a></div>
+<div class="bro">Verified Local LLC</div>
+</footer>
+<script src="/js/forms.js"></script>
+</body>
+</html>

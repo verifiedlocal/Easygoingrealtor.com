@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Oswald:wght@600;700&family=League+Gothic&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/site.css">
+<script src="/js/config.js"></script>
 </head>
 <body>
 <header class="site-header">
@@ -27,7 +28,6 @@
 <div class="diff-item"><span class="num">3</span><h2>You only pay for what helps</h2><p>Keep what you want, drop what you don't. Add-ons are paid at closing.</p></div>
 </section>
 <section class="page-band" id="plan">
-<!-- SCRIPT_URL: paste your Google Apps Script /exec URL into the form script below. -->
 <div id="ctlp">
 <style>
 #ctlp{--wood:#111111;--wood2:#1f2a33;--cream:#ffffff;--ink:#111111;--soft:#5b6670;--line:#d9e3ea;--card:#ffffff;--acc:#3a9ad9;--acc2:#7cc4f0;
@@ -164,7 +164,7 @@
 
 <script>
 (function(){
-  var SCRIPT_URL = ""; // paste your Apps Script /exec URL here
+  var SCRIPT_URL = window.EGR_SCRIPT_URL || ""; // set in /js/config.js
   var REPORT_URL = "/parkway-fields-report/"; // the "Not ready yet?" link
   document.getElementById('ctlp-report').href = REPORT_URL;
   function $(id){return document.getElementById(id);}
