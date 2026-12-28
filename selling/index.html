@@ -19,6 +19,7 @@
 <link rel="stylesheet" href="/css/site.css?v=202612221500">
 <script src="/js/config.js?v=3"></script>
 <script src="/js/thanks.js?v=3"></script>
+<script src="/js/source.js?v=1"></script>
 <script src="/js/pixel.js?v=2" defer></script>
 </head>
 <body>
@@ -178,7 +179,7 @@
   $('ctlp-pf-no').onclick=function(){ this.classList.add('sel'); $('ctlp-pf-yes').classList.remove('sel'); $('ctlp-pf').hidden=true; $('ctlp-rform').hidden=false; };
   function send(data,ok,bad){
     if(!SCRIPT_URL){ bad('This form isn\'t connected yet. Please call or text <a href="tel:8019197574">801-919-7574</a>.'); return; }
-    var body=new URLSearchParams(data), sent=false;
+    var body=new URLSearchParams(window.egrSource ? egrSource(data) : data), sent=false;
     try{ sent=navigator.sendBeacon && navigator.sendBeacon(SCRIPT_URL, body); }catch(x){}
     if(sent){ ok(); return; }
     fetch(SCRIPT_URL,{method:'POST',mode:'no-cors',body:body}).then(ok).catch(function(){ bad('Something went wrong. Please call or text <a href="tel:8019197574">801-919-7574</a>.'); });
@@ -342,7 +343,7 @@
     var data={ type:'Walkthrough request', name:f.get('name'), address:f.get('address'), phone:f.get('phone'), email:f.get('email'), besttime:'', notes:'',
       money:A.money, speed:A.speed, ease:A.ease, timeline:A.timeline, condition:A.condition, occupancy:A.occupancy, hometype:A.hometype,
       package:plan.sel.map(function(k){return plan.menu[k][0]+' ('+plan.menu[k][1]+')'}).join(' | '), rate:plan.rate+(plan.sel.indexOf('ads')>-1?' + ad budget':''), strategy:plan.strat, concession:plan.conc, extras:plan.extra.join(' | ') };
-    var body=new URLSearchParams(data);
+    var body=new URLSearchParams(window.egrSource ? egrSource(data) : data);
     var done=function(){ window.egrThanks(data); };
     if(!SCRIPT_URL){ err.innerHTML='This form isn\'t connected yet. Please call or text <a href="tel:8019197574">801-919-7574</a>.'; return; }
     var sent=false;

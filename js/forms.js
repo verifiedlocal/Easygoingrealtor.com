@@ -3,7 +3,7 @@
   function send(data, ok, bad) {
     var url = window.EGR_SCRIPT_URL;
     if (!url) { bad('This form isn\'t connected yet. Please call or text <a href="tel:8019197574">801-919-7574</a>.'); return; }
-    var body = new URLSearchParams(data), sent = false;
+    var body = new URLSearchParams(window.egrSource ? egrSource(data) : data), sent = false;
     try { sent = navigator.sendBeacon && navigator.sendBeacon(url, body); } catch (e) {}
     if (sent) { ok(); return; }
     fetch(url, { method: 'POST', mode: 'no-cors', body: body }).then(ok).catch(function () {
@@ -27,7 +27,16 @@
       });
       var data = { type: form.getAttribute('data-type'), name: f.get('name'), phone: f.get('phone') || '', email: f.get('email') || '',
              address: f.get('area') || '', notes: notes.join(' | ') };
-      send(data, function () { window.egrThanks(data); },
+      // The Google script reads answers by label, so "Home to sell" travels inside Notes
+      var out = {}, k, home = '', rest = [], typed = '';
+      for (k in data) out[k] = data[k];
+      notes.forEach(function (n) {
+        if (n.indexOf('Home to sell: ') === 0) home = n;
+        else if (n.indexOf('Notes: ') === 0) typed = n.slice(7);
+        else rest.push(n);
+      });
+      if (home) out.notes = rest.concat('Notes: ' + home + (typed ? ' | ' + typed : '')).join(' | ');
+      send(out, function () { window.egrThanks(data); },
         function (m) { err.innerHTML = m; });
     });
   });
