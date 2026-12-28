@@ -5,15 +5,3 @@
 /parkway-fields-mr  /parkway-fields-report/  301
 /parkway-fields-housing-report-1126  /parkway-fields-report/  301
 /parkway-fields-th1126  /parkway-fields-report/  301
-
-# Tracked short links for print and posts
-/go/mailer  /?utm_source=mailer&utm_medium=print  302
-/go/sign  /?utm_source=sign&utm_medium=print  302
-/go/card  /?utm_source=card&utm_medium=print  302
-/go/event  /?utm_source=event&utm_medium=print  302
-/go/email  /?utm_source=email&utm_medium=email  302
-/go/text  /?utm_source=text&utm_medium=text  302
-/go/facebook  /?utm_source=facebook&utm_medium=social  302
-/go/instagram  /?utm_source=instagram&utm_medium=social  302
-/go/nextdoor  /?utm_source=nextdoor&utm_medium=social  302
-/go/google  /?utm_source=google&utm_medium=profile  302
