@@ -37,7 +37,7 @@
       rows: [['Report for', d.address], ['Condition', cond]],
       next: ["I'll look at recent sales near you and the homes you'd compete with.", "I'll email your report, usually within a day or two.", "Read it whenever you like. There's no pressure to sell."], link: ['Back to home', '/'] },
     'game-plan': { h: 'Your buyer game plan is in the works', title: 'What you told me',
-      rows: notes(['Timeline', 'Area', 'Price range', 'Lender', 'Notes']),
+      rows: notes(['Timeline', 'Area', 'Price range', 'Lender', 'Home to sell', 'Notes']),
       next: ["I'll put together a plan based on your answers.", "I'll reach out within a day to share it.", "We'll adjust it together, then start on alerts or tours when you're ready."], link: ['Try the closing costs calculator', '/buying/closing-costs/'] },
     'listing-alerts': { h: 'Your listing alerts request is in', title: 'Your search',
       rows: notes(['Areas', 'Min price', 'Max price', 'Beds', 'Baths', 'Home types', 'Must-haves']),
