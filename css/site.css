@@ -227,6 +227,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #7cc4f0;outline-offset:3p
 .stg{background:#fff;padding:52px 16px 48px;text-align:center}
 .stg h2{margin:0 0 24px;font-family:Oswald,Impact,sans-serif;font-weight:600;font-size:clamp(32px,6vw,44px)}
 .stg-pair{max-width:980px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}
+.stg-pair+.stg-pair{margin-top:28px}
 .stg figure{margin:0;position:relative}
 .stg img{width:100%;height:auto;border-radius:10px}
 .stg figcaption{position:absolute;left:12px;top:12px;background:#000;color:#fff;font-weight:600;font-size:15px;padding:5px 14px;border-radius:99px}
