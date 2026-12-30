@@ -74,15 +74,16 @@
       drone:['Drone photos','$149',149], tour:['Virtual tour','$209',209], floor:['Floor plan mapping','$77',77],
       staging:['Professional staging','0.6% of sale price',0], vstage:['Virtual staging','$499',499],
       showcase:['Showcase video','$64',64], cinematic:['Cinematic video','$800',800], ads:['Online marketing ads','Budget you choose',0],
-      openhouse:['Massive open house','$1,200',1200], postcards:['1,000 mailed postcards','$1,250 ($1.25 per card)',1250],
+      openhouse:['Open house','By request',0], postcards:['1,000 mailed postcards','$1,250 ($1.25 per card)',1250],
       storage:['Unlimited storage units','$2,499',2499], cleaning:['Two professional cleanings','$500',500], dumpster:['Dumpster delivery','$650',650]
     };
+    if(PF) delete MENU.openhouse; // included in the Parkway Fields base service
     var pick={}, why={};
     function add(k,r){ if(!pick[k]){ pick[k]=1; why[k]=r; } }
     var mTxt='You rated most money a '+M, sTxt='You rated a fast sale a '+S, eTxt='You rated least hassle a '+E;
     if(M>=3||S>=3) add('drone',(M>=S?mTxt:sTxt)+'. Aerial photos make your listing stand out in search results for very little cost, so more buyers click on it.');
     if(S>=3) add('tour',sTxt+'. Buyers who tour online first book showings faster, and the ones who come are already serious.');
-    if(S>=4){ add('ads',sTxt+'. Ads put your home in front of local buyers on day one, when interest is highest.'); add('openhouse',sTxt+'. A big first-weekend open house brings many buyers through at once, which can lead to quicker offers.'); add('showcase',sTxt+'. A quick video gets shared on social media and keeps your listing in front of buyers.'); }
+    if(S>=4){ add('ads',sTxt+'. Ads put your home in front of local buyers on day one, when interest is highest.'); add('showcase',sTxt+'. A quick video gets shared on social media and keeps your listing in front of buyers.'); }
     if(M>=3 && lived) { add('staging',mTxt+'. Staged homes photograph better and tend to draw stronger offers, even when your own furniture is nice.'); add('storage','You will be living there and staging is in your plan, so storage gives your furniture and extras somewhere to go while the home is staged.'); }
     if(A.occupancy==='vacant'){ if(M>=3) add('staging',mTxt+' and your home will be empty. Empty rooms are hard for buyers to picture, and real furniture helps them see themselves there.'); else add('vstage','Your home will be empty, and you rated most money a '+M+'. Virtual staging furnishes the photos for much less than real staging.'); }
     if(E>=4 && lived){ add('storage',eTxt+'. Packing the extras once means less to keep tidy for every showing.'); add('cleaning',eTxt+'. A deep clean before photos and a move-out clean means two fewer big jobs for you.'); }
@@ -123,7 +124,7 @@
     if(PF){
       p.done = Array.prototype.slice.call(root.querySelectorAll('[data-done]:checked')).map(function(c){return c.value;});
       p.loan = !!root.querySelector('[data-loan]:checked'); p.warranty = !!root.querySelector('[data-warranty]:checked');
-      p.extra.unshift('PARKWAY FIELDS PLAN: compare against current builder offers');
+      p.extra.unshift('PARKWAY FIELDS PLAN: compare against current builder offers', 'Open house included in base service');
       if(p.done.length) p.extra.push('Already done to their home: '+p.done.join(', '));
       if(p.loan) p.extra.push('Has an FHA or VA loan: check if a buyer can take it over');
       if(p.warranty) p.extra.push('Builder warranty still active: check if it transfers');
@@ -144,7 +145,7 @@
     showcase:'A short video made from your listing photos, for social media and the listing.',
     cinematic:'A professionally filmed and edited video of your home. Best for higher-end homes.',
     ads:'Ads for your listing on Facebook and Instagram, shown to local buyers. You choose the budget.',
-    openhouse:'A big open house with $400 in advertising, catered food from a local restaurant and 15+ signs pointing buyers to your home.',
+    openhouse:'An open house for your home. It isn\'t part of every plan, so check this if you want one, and we\'ll go over the details at your walkthrough.',
     postcards:'1,000 postcards about your home mailed to targeted addresses, at $1.25 per card.',
     storage:'Storage units at a facility you pick, in your name, with as many units as you need. I pay the bill until your home sells.',
     cleaning:'Two professional cleanings: a deep clean before photos and a move-out clean after you leave.',
@@ -168,7 +169,7 @@
     h+='<div class="plan"><p class="kick">Tailored to your needs</p><h4 id="ctlp-total"></h4><p class="rate2" id="ctlp-totnote"></p></div>';
     function row(k){ return '<li><label class="ck"><input type="checkbox" data-add="'+k+'"'+(plan.pick[k]?' checked':'')+'><span class="nm"><strong>'+esc(M[k][0])+'</strong> &middot; '+esc(M[k][1])+'</span></label><details><summary>'+(plan.pick[k]?'What\'s this and why?':'What\'s this?')+'</summary><p>'+esc(DESC[k])+'</p>'+(plan.pick[k]?'<p class="whyme"><strong>Why it\'s recommended for you:</strong> '+esc(plan.why[k])+'</p>':'')+'</details></li>'; }
     var rec=keys.filter(function(k){return plan.pick[k];}), oth=keys.filter(function(k){return !plan.pick[k];});
-    h+='<div class="sec"><h5>Recommended for you</h5><p class="hint" style="margin:0 0 4px">Uncheck anything you don\'t want. The total updates as you go.</p><ul class="svc"><li><label class="ck"><input type="checkbox" checked disabled><span class="nm"><strong>Base service</strong> &middot; 2.25%</span></label><details><summary>What\'s this?</summary><p>'+esc(DESC.base)+'</p></details></li>'+rec.map(row).join('')+'</ul></div>';
+    h+='<div class="sec"><h5>Recommended for you</h5><p class="hint" style="margin:0 0 4px">Uncheck anything you don\'t want. The total updates as you go.</p><ul class="svc"><li><label class="ck"><input type="checkbox" checked disabled><span class="nm"><strong>Base service</strong> &middot; 2.25%</span></label><details><summary>What\'s this?</summary><p>'+esc(DESC.base)+'</p></details></li>'+(PF?'<li><label class="ck"><input type="checkbox" checked disabled><span class="nm"><strong>Open house</strong> &middot; Included</span></label><details><summary>What\'s this?</summary><p>An open house for your home, included in the base service at no added cost.</p></details></li>':'')+rec.map(row).join('')+'</ul></div>';
     if(oth.length) h+='<details class="sec more"><summary>Add more services</summary><ul class="svc">'+oth.map(row).join('')+'</ul></details>';
     h+='<div class="sec"><h5>Pricing: '+esc(plan.strat)+'</h5><p style="margin:0">'+esc(plan.price)+' '+esc(plan.conc)+'.</p></div>';
     if(plan.both) h+='<div class="bm">Most money and a fast sale usually go together. Homes priced right at market get their best offers in the first two weeks.</div>';
