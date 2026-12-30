@@ -28,15 +28,15 @@
       });
       var data = { type: form.getAttribute('data-type'), name: f.get('name'), phone: f.get('phone') || '', email: f.get('email') || '',
              address: f.get('area') || '', notes: notes.join(' | ') };
-      // The Google script reads answers by label, so "Home to sell" travels inside Notes
-      var out = {}, k, home = '', rest = [], typed = '';
+      // The Google script reads answers by label, so answers it doesn't know travel inside Notes
+      var out = {}, k, home = [], rest = [], typed = '';
       for (k in data) out[k] = data[k];
       notes.forEach(function (n) {
-        if (n.indexOf('Home to sell: ') === 0) home = n;
+        if (/^(Home to sell|Moving from|Home to film): /.test(n)) home.push(n);
         else if (n.indexOf('Notes: ') === 0) typed = n.slice(7);
         else rest.push(n);
       });
-      if (home) out.notes = rest.concat('Notes: ' + home + (typed ? ' | ' + typed : '')).join(' | ');
+      if (home.length) out.notes = rest.concat('Notes: ' + home.join(' | ') + (typed ? ' | ' + typed : '')).join(' | ');
       send(out, function () { window.egrThanks(data); },
         function (m) { err.innerHTML = m; });
     });
