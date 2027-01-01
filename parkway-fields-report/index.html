@@ -20,6 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Oswald:wght@600;700&family=League+Gothic&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/site.css?v=202612291800">
+<script src="/js/config.js?v=4"></script>
 <script src="/js/source.js?v=2"></script>
 <script src="/js/pixel.js?v=2" defer></script>
 </head>
@@ -72,6 +73,46 @@
 #pfr table.fp th,#pfr table.fp td{padding:9px 4px}
 #pfr table.fp th{white-space:nowrap}
 #pfr table.fp td small{display:block;white-space:nowrap;font-size:11.5px;color:var(--soft);font-weight:500}
+#pfr .jump{position:sticky;top:0;z-index:20;background:rgba(17,17,17,.96);border-top:1px solid #222}
+#pfr .jump .w{display:flex;gap:8px;overflow-x:auto;padding:10px 18px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+#pfr .jump .w::-webkit-scrollbar{display:none}
+#pfr .jump a{flex:none;color:#c9d5de;text-decoration:none;font-size:13.5px;font-weight:600;padding:7px 12px;border-radius:999px;border:1px solid #333;white-space:nowrap}
+#pfr .jump a.on{background:var(--sky);border-color:var(--sky);color:#fff}
+#pfr section{scroll-margin-top:60px}
+#pfr .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
+#pfr .chips button{font:600 13.5px Montserrat,sans-serif;padding:8px 13px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;min-height:38px}
+#pfr .chips button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+#pfr .sortby{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--soft);font-weight:600;margin:0 0 4px}
+#pfr .sortby select,#pfr .wsel{font:600 15px Montserrat,sans-serif;padding:8px 10px;border:1.5px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);min-height:40px}
+#pfr tr.pr{cursor:pointer}
+#pfr tr.pr:hover td,#pfr tr.pr.open td{background:#eef6fc}
+#pfr tr.pr td:first-child b::after{content:"\25BE";color:var(--sky);font-size:12px;margin-left:6px}
+#pfr tr.pr.open td:first-child b::after{content:"\25B4"}
+#pfr tr.pd td{background:#f7fbfe;text-align:left;padding:12px 10px 16px}
+#pfr .facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px;margin:0 0 12px;font-size:14px}
+#pfr .facts div b{display:block;font-size:17px}
+#pfr .facts div span{color:var(--soft);font-size:12.5px}
+#pfr .rng{position:relative;height:34px;margin:6px 4px 20px}
+#pfr .rng .ln{position:absolute;top:14px;left:0;right:0;height:6px;border-radius:3px;background:var(--line)}
+#pfr .rng .mid{position:absolute;top:10px;height:14px;border-radius:7px;background:var(--sky)}
+#pfr .rng .dot{position:absolute;top:7px;width:20px;height:20px;margin-left:-10px;border-radius:50%;background:var(--ink);border:3px solid #fff;box-shadow:0 0 0 1px var(--ink)}
+#pfr .rng .lab{position:absolute;top:32px;font-size:12px;color:var(--soft);font-weight:600;white-space:nowrap}
+#pfr .rng .lab.r{transform:translateX(-100%)}
+#pfr .pbtns{display:flex;flex-wrap:wrap;gap:8px}
+#pfr .pbtns a{font:600 14px Montserrat,sans-serif;text-decoration:none;padding:9px 14px;border-radius:999px;background:var(--sky);color:#fff}
+#pfr .pbtns a.o{background:#fff;color:var(--skyd);border:1.5px solid var(--sky)}
+#pfr .wl{display:block;font-weight:700;font-size:14px;margin:0 0 6px}
+#pfr .wsel{width:100%}
+#pfr .wout{margin-top:14px}
+#pfr .wout .big{font:400 clamp(40px,11vw,54px)/1 "League Gothic",Impact,sans-serif}
+#pfr .wout p{margin:6px 0 0;font-size:15px}
+#pfr .wform{margin:14px 0 0;max-width:none}
+#pfr .wform h3{font-size:20px;margin:0 0 4px}
+#pfr .ke{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+#pfr .ke a{text-decoration:none;color:var(--ink);display:block}
+#pfr .ke a b{display:block;font-size:16px;color:var(--skyd);margin-bottom:4px}
+#pfr .ke a span{font-size:14px;color:var(--soft)}
+#pfr .ke a:hover{border-color:var(--sky)}
 #pfr thead th{font-size:13px;color:var(--soft);font-weight:700}
 #pfr td.r{color:var(--skyd);font-weight:700}
 #pfr .call{border-left:4px solid var(--sky);background:var(--card);padding:10px 12px;border-radius:0 8px 8px 0;margin:14px 0 0;font-size:15.5px}
@@ -108,9 +149,12 @@
   </div>
 </div></header>
 
+<nav class="jump" aria-label="On this page"><div class="w">
+  <a href="#prices">Prices</a><a href="#floor-plans">Floor plans</a><a href="#worth">Your home's value</a><a href="#speed">How fast</a><a href="#seller-help">Seller help</a><a href="#for-sale">For sale now</a><a href="#latest">Latest sales</a><a href="#living">Neighborhood</a>
+</div></nav>
 <main class="w">
 
-  <section>
+  <section id="prices">
     <h2>Prices in 2026</h2>
     <p class="lead">Typical sold price every 3 months. Tap a dot for details.</p>
     <div class="card">
@@ -119,7 +163,7 @@
     </div>
   </section>
 
-  <section>
+  <section id="new-vs-resale">
     <h2>New builds vs. resales</h2>
     <p class="lead">Most sales here are new homes sold by builders. Owners reselling their homes got more per square foot, but took a little longer.</p>
     <div class="card">
@@ -151,7 +195,7 @@
     </div>
   </section>
 
-  <section>
+  <section id="like-yours">
     <h2>What homes like yours sell for</h2>
     <p class="lead">Typical sold price over the last 12 months.</p>
     <div class="g2">
@@ -174,37 +218,69 @@
       </table>
       <p class="note">One-level homes are smaller, so they sell for less overall but more per square foot. Townhomes not included.</p>
     </div>
-    <div class="card" style="margin-top:14px">
+    <div class="card" style="margin-top:14px" id="plan-explorer">
       <h3>By floor plan</h3>
+      <p class="note" style="margin:-4px 0 10px">Tap a plan to see its price range, size and what yours might be worth.</p>
+      <div class="chips" role="group" aria-label="Show">
+        <button type="button" data-f="all" aria-pressed="true">All</button><button type="button" data-f="1" aria-pressed="false">One level</button><button type="button" data-f="2" aria-pressed="false">Two stories</button><button type="button" data-f="Lennar" aria-pressed="false">Lennar</button><button type="button" data-f="Flagship" aria-pressed="false">Flagship</button>
+      </div>
+      <div class="sortby"><span>Sort by</span>
+        <select id="pe-sort" aria-label="Sort plans by"><option value="4">Highest price</option><option value="-4">Lowest price</option><option value="-10">Fastest to sell</option><option value="3">Most sold</option><option value="9">Highest $/sq ft</option><option value="11">Biggest</option></select>
+      </div>
       <table class="fp">
         <thead><tr><th>Plan</th><th>Sold</th><th>Price</th><th>$/sq ft</th><th>Days</th></tr></thead>
-        <tbody>
-<tr><td><b>Teton</b><small>Lennar &middot; 2-story</small></td><td>10</td><td class="r">$652K</td><td>$212</td><td>21</td></tr>
-<tr><td><b>Yosemite</b><small>Lennar &middot; 2-story</small></td><td>8</td><td class="r">$597K</td><td>$221</td><td>58</td></tr>
-<tr><td><b>Redwood</b><small>Lennar &middot; 2-story</small></td><td>16</td><td class="r">$568K</td><td>$204</td><td>43</td></tr>
-<tr><td><b>Sequoia</b><small>Lennar &middot; 2-story</small></td><td>16</td><td class="r">$542K</td><td>$224</td><td>22</td></tr>
-<tr><td><b>Mesa</b><small>Lennar &middot; 2-story</small></td><td>7</td><td class="r">$525K</td><td>$211</td><td>37</td></tr>
-<tr><td><b>Redwood</b><small>Flagship &middot; 2-story</small></td><td>12</td><td class="r">$522K</td><td>$220</td><td>27</td></tr>
-<tr><td><b>Spruce</b><small>Flagship &middot; 2-story</small></td><td>6</td><td class="r">$509K</td><td>$231</td><td>35</td></tr>
-<tr><td><b>Sequoia</b><small>Flagship &middot; 2-story</small></td><td>9</td><td class="r">$504K</td><td>$224</td><td>31</td></tr>
-<tr><td><b>Pinnacle</b><small>Lennar &middot; 2-story</small></td><td>14</td><td class="r">$501K</td><td>$233</td><td>48</td></tr>
-<tr><td><b>Arcadia</b><small>Lennar &middot; 1-level</small></td><td>12</td><td class="r">$500K</td><td>$283</td><td>37</td></tr>
-<tr><td><b>Granite</b><small>Flagship &middot; 1-level</small></td><td>10</td><td class="r">$477K</td><td>$320</td><td>30</td></tr>
-<tr><td><b>Wasatch</b><small>Lennar &middot; 2-story</small></td><td>15</td><td class="r">$450K</td><td>$249</td><td>20</td></tr>
-<tr><td><b>Cedar</b><small>Lennar &middot; 1-level</small></td><td>6</td><td class="r">$410K</td><td>$335</td><td>24</td></tr>
+        <tbody id="pe-body">
+<tr class="pr" data-i="0" tabindex="0" aria-expanded="false"><td><b>Teton</b><small>Lennar &middot; 2-story</small></td><td>10</td><td class="r">$652K</td><td>$212</td><td>20</td></tr>
+<tr class="pr" data-i="1" tabindex="0" aria-expanded="false"><td><b>Yosemite</b><small>Lennar &middot; 2-story</small></td><td>8</td><td class="r">$597K</td><td>$221</td><td>58</td></tr>
+<tr class="pr" data-i="2" tabindex="0" aria-expanded="false"><td><b>Redwood</b><small>Lennar &middot; 2-story</small></td><td>16</td><td class="r">$568K</td><td>$204</td><td>43</td></tr>
+<tr class="pr" data-i="3" tabindex="0" aria-expanded="false"><td><b>Sequoia</b><small>Lennar &middot; 2-story</small></td><td>16</td><td class="r">$542K</td><td>$224</td><td>22</td></tr>
+<tr class="pr" data-i="4" tabindex="0" aria-expanded="false"><td><b>Mesa</b><small>Lennar &middot; 2-story</small></td><td>7</td><td class="r">$525K</td><td>$211</td><td>37</td></tr>
+<tr class="pr" data-i="5" tabindex="0" aria-expanded="false"><td><b>Redwood</b><small>Flagship &middot; 2-story</small></td><td>12</td><td class="r">$522K</td><td>$220</td><td>26</td></tr>
+<tr class="pr" data-i="6" tabindex="0" aria-expanded="false"><td><b>Spruce</b><small>Flagship &middot; 2-story</small></td><td>6</td><td class="r">$509K</td><td>$231</td><td>35</td></tr>
+<tr class="pr" data-i="7" tabindex="0" aria-expanded="false"><td><b>Sequoia</b><small>Flagship &middot; 2-story</small></td><td>9</td><td class="r">$504K</td><td>$224</td><td>31</td></tr>
+<tr class="pr" data-i="8" tabindex="0" aria-expanded="false"><td><b>Pinnacle</b><small>Lennar &middot; 2-story</small></td><td>14</td><td class="r">$501K</td><td>$233</td><td>48</td></tr>
+<tr class="pr" data-i="9" tabindex="0" aria-expanded="false"><td><b>Arcadia</b><small>Lennar &middot; 1-level</small></td><td>12</td><td class="r">$500K</td><td>$283</td><td>36</td></tr>
+<tr class="pr" data-i="10" tabindex="0" aria-expanded="false"><td><b>Granite</b><small>Flagship &middot; 1-level</small></td><td>10</td><td class="r">$477K</td><td>$320</td><td>30</td></tr>
+<tr class="pr" data-i="11" tabindex="0" aria-expanded="false"><td><b>Wasatch</b><small>Lennar &middot; 2-story</small></td><td>15</td><td class="r">$450K</td><td>$249</td><td>20</td></tr>
+<tr class="pr" data-i="12" tabindex="0" aria-expanded="false"><td><b>Cedar</b><small>Lennar &middot; 1-level</small></td><td>6</td><td class="r">$410K</td><td>$335</td><td>24</td></tr>
         </tbody>
       </table>
       <p class="note">Plans with at least 5 sales, new builds and resales together. Price is the typical (median) sold price. Days is the typical days on market. Plans were matched from MLS remarks or, for Flagship homes, by size and number of floors. 19 homes that didn't clearly match a plan are left out.</p>
     </div>
   </section>
 
-  <section>
+  <section id="worth">
+    <h2>What's your home worth?</h2>
+    <p class="lead">Pick your floor plan for a quick range from real Parkway Fields sales. Then get a free value report for your exact home.</p>
+    <div class="card">
+      <label class="wl" for="w-plan">My floor plan</label>
+      <select id="w-plan" class="wsel"><option value="">Choose a plan</option><option value="10">Granite (Flagship, 1-level)</option><option value="5">Redwood (Flagship, 2-story)</option><option value="7">Sequoia (Flagship, 2-story)</option><option value="6">Spruce (Flagship, 2-story)</option><option value="9">Arcadia (Lennar, 1-level)</option><option value="12">Cedar (Lennar, 1-level)</option><option value="4">Mesa (Lennar, 2-story)</option><option value="8">Pinnacle (Lennar, 2-story)</option><option value="2">Redwood (Lennar, 2-story)</option><option value="3">Sequoia (Lennar, 2-story)</option><option value="0">Teton (Lennar, 2-story)</option><option value="11">Wasatch (Lennar, 2-story)</option><option value="1">Yosemite (Lennar, 2-story)</option><option value="x">Other or not sure</option></select>
+      <div id="w-out" class="wout" hidden></div>
+    </div>
+    <div class="fcard wform">
+      <h3>Get your free value report</h3>
+      <p class="f-lead">Upgrades, basement, lot and condition all move the number. I'll look at your home and send a real value, with no pressure to list.</p>
+      <form data-egr-form data-type="Value report request" novalidate>
+        <input type="hidden" id="w-planname" data-note="Floor plan">
+        <label for="w-addr">Home address</label><input id="w-addr" name="address" data-note="Address" autocomplete="street-address" placeholder="Street address in Parkway Fields">
+        <label for="w-fin">Finished basement?</label><select id="w-fin" data-note="Finished basement"><option>Not sure</option><option>No</option><option>Partly</option><option>Yes</option></select>
+        <div class="two"><div><label for="w-name">Name</label><input id="w-name" name="name" autocomplete="name"></div>
+        <div><label for="w-phone">Phone</label><input id="w-phone" name="phone" type="tel" autocomplete="tel"></div></div>
+        <label for="w-email">Email</label><input id="w-email" name="email" type="email" autocomplete="email">
+        <p class="f-hint">A phone number or email is all I need.</p>
+        <p class="f-err" aria-live="polite"></p>
+        <button class="pill" type="submit">Send my value report</button>
+      </form>
+    </div>
+  </section>
+
+  <section id="speed">
     <h2>How fast homes sold</h2>
     <p class="lead">Days on market, from listing to under contract, for all 175 sales. Most were under contract within 2 months. Closing usually takes a few more weeks.</p>
     <div class="card"><div class="rows" id="pfr-dom"></div></div>
   </section>
 
-  <section>
+  <section id="seller-help">
     <h2>Seller help is normal</h2>
     <div class="g2">
       <div class="card"><div class="big">154 of 175</div><p style="margin:6px 0 0">sales included seller help toward the buyer's closing costs or rate. The typical amount was <strong>$15,000</strong> across all homes, and about <strong>$10,000</strong> for resales.</p></div>
@@ -212,7 +288,7 @@
     </div>
   </section>
 
-  <section>
+  <section id="for-sale">
     <h2>For sale right now</h2>
     <p class="lead">As of January 1, 2027.</p>
     <div class="g2">
@@ -229,7 +305,7 @@
     </div>
   </section>
 
-  <section>
+  <section id="latest">
     <h2>Latest sales</h2>
     <div class="card">
       <div class="big">5 homes</div>
@@ -238,7 +314,7 @@
     </div>
   </section>
 
-  <section>
+  <section id="meaning">
     <h2>What this means for you</h2>
     <div class="tips">
       <div class="tipc dk"><h3>Thinking of selling?</h3><p>Price it right at market from day one, and plan for seller help. Buyers compare your home with new builds and their incentives, so overpriced homes sit. <a href="/selling-parkway-fields/" style="color:#9fd2f3;font-weight:600">See how to compete with the builders</a>.</p></div>
@@ -247,7 +323,7 @@
     </div>
   </section>
 
-  <section>
+  <section id="living">
     <h2>Living in Parkway Fields</h2>
     <p class="lead">Paved paths connect the homes to small parks, a clubhouse and pool, playgrounds, a zip line and a plaza with two fire pits. A new park is planned for the open ground by the clubhouse.</p>
     <div class="g2">
@@ -255,6 +331,16 @@
       <figure class="ph"><img src="/img/parkway-fields/parkway-fields-zip-line-park.webp" srcset="/img/parkway-fields/parkway-fields-zip-line-park-800.webp 800w, /img/parkway-fields/parkway-fields-zip-line-park.webp 1600w" sizes="(max-width:760px) 92vw, 480px" alt="Playground zip line beside a paved walking path in Parkway Fields, Eagle Mountain, Utah" width="1600" height="900" loading="lazy" decoding="async"><figcaption>The zip line, next to the walking path</figcaption></figure>
     </div>
     <p class="note"><a href="/parkway-fields/" style="color:#1f6fa8;font-weight:600;font-size:15.5px">See more of the neighborhood</a></p>
+  </section>
+
+  <section id="more">
+    <h2>Keep exploring</h2>
+    <div class="ke">
+      <a class="card" href="/parkway-fields/"><b>The neighborhood</b><span>Parks, paths, the pool and what's coming next.</span></a>
+      <a class="card" href="/selling-parkway-fields/"><b>Selling against builders</b><span>How resales win buyers when most homes are new.</span></a>
+      <a class="card" href="/new-construction/"><b>Buying new construction</b><span>Incentives, PIDs and inspections, explained.</span></a>
+      <a class="card" href="/buying/closing-costs/"><b>Closing costs calculator</b><span>See about how much cash you'd need to buy.</span></a>
+    </div>
   </section>
 
   <p class="src">Based on information from UtahRealEstate.com for the period December 22, 2025 through January 1, 2027. 12-month figures cover 175 homes sold through December 21, 2026. For-sale figures cover 31 active listings and 6 under contract on January 1, 2027. Typical means the median. Information is not guaranteed.</p>
@@ -295,6 +381,59 @@
   draw(); window.addEventListener('resize',draw);
 })();
 </script>
+<script>
+(function(){
+  var D=[["Teton", "Lennar", 2, 10, 652, 645, 659, 640, 700, 212, 20, 3079, 5, 0], ["Yosemite", "Lennar", 2, 8, 597, 591, 606, 560, 615, 221, 58, 2699, 5, 0], ["Redwood", "Lennar", 2, 16, 568, 557, 582, 530, 605, 204, 43, 2778, 5, 0], ["Sequoia", "Lennar", 2, 16, 542, 540, 550, 530, 562, 224, 22, 2424, 4, 0], ["Mesa", "Lennar", 2, 7, 525, 515, 531, 508, 585, 211, 37, 2482, 4, 2], ["Redwood", "Flagship", 2, 12, 522, 519, 528, 512, 545, 220, 26, 2374, 4, 1], ["Spruce", "Flagship", 2, 6, 509, 508, 514, 504, 524, 231, 35, 2204, 4, 0], ["Sequoia", "Flagship", 2, 9, 504, 500, 510, 465, 584, 224, 31, 2248, 4, 0], ["Pinnacle", "Lennar", 2, 14, 501, 500, 519, 480, 550, 233, 48, 2150, 4, 1], ["Arcadia", "Lennar", 1, 12, 500, 499, 506, 490, 550, 283, 36, 1767, 3, 1], ["Granite", "Flagship", 1, 10, 477, 470, 482, 450, 507, 320, 30, 1506, 3, 3], ["Wasatch", "Lennar", 2, 15, 450, 447, 460, 440, 466, 249, 20, 1873, 4, 0], ["Cedar", "Lennar", 1, 6, 410, 408, 417, 400, 430, 335, 24, 1223, 3, 0]], body=document.getElementById('pe-body'); if(!body) return;
+  var filt='all', sort=4, open=-1;
+  function ev(n,p){try{window.gtag&&gtag('event',n,p||{});}catch(e){}}
+  function K(v){return '$'+v+'K';}
+  function fl(d){return d[2]==1?'1-level':'2-story';}
+  function detail(d,i){
+    var lo=d[7]-5,hi=d[8]+5,x=function(v){return ((v-lo)/(hi-lo)*100).toFixed(1)+'%';};
+    return '<tr class="pd"><td colspan="5">'+
+      '<div class="facts"><div><b>'+d[11].toLocaleString()+' sq ft</b><span>Typical size above ground</span></div>'+
+      '<div><b>'+d[12]+' bedrooms</b><span>Most common</span></div>'+
+      '<div><b>'+d[10]+' days</b><span>Typical time to sell</span></div>'+
+      '<div><b>'+d[3]+' sold</b><span>'+(d[13]?d[13]+' resale'+(d[13]>1?'s':''):'All new builds')+'</span></div></div>'+
+      '<div style="font-size:14px;font-weight:600">Half sold between '+K(d[5])+' and '+K(d[6])+'</div>'+
+      '<div class="rng" aria-hidden="true"><div class="ln"></div><div class="mid" style="left:'+x(d[5])+';width:calc('+x(d[6])+' - '+x(d[5])+')"></div><div class="dot" style="left:'+x(d[4])+'"></div>'+
+      '<span class="lab l" style="left:0">'+K(d[7])+' low</span><span class="lab r" style="left:100%">'+K(d[8])+' high</span></div>'+
+      '<div class="pbtns"><a href="#worth" data-w="'+i+'">What\'s mine worth?</a><a class="o" href="/buying/listing-alerts/">Alert me when one lists</a></div>'+
+      '</td></tr>';
+  }
+  function render(){
+    var idx=D.map(function(d,i){return i;}).filter(function(i){var d=D[i];return filt=='all'||String(d[2])==filt||d[1]==filt;});
+    var k=Math.abs(sort),dir=sort<0?1:-1; idx.sort(function(a,b){return (D[a][k]-D[b][k])*dir||D[b][3]-D[a][3];});
+    body.innerHTML=idx.map(function(i){var d=D[i],o=i==open;
+      return '<tr class="pr'+(o?' open':'')+'" data-i="'+i+'" tabindex="0" aria-expanded="'+o+'"><td><b>'+d[0]+'</b><small>'+d[1]+' &middot; '+fl(d)+'</small></td><td>'+d[3]+'</td><td class="r">'+K(d[4])+'</td><td>$'+d[9]+'</td><td>'+d[10]+'</td></tr>'+(o?detail(d,i):'');}).join('')
+      ||'<tr><td colspan="5">No plans match.</td></tr>';
+  }
+  function toggle(tr){var i=+tr.getAttribute('data-i');open=open==i?-1:i;render();if(open>-1)ev('plan_open',{plan:D[i][1]+' '+D[i][0]});}
+  body.addEventListener('click',function(e){var a=e.target.closest('a[data-w]');if(a){pick(a.getAttribute('data-w'));return;}var tr=e.target.closest('tr.pr');if(tr)toggle(tr);});
+  body.addEventListener('keydown',function(e){var tr=e.target.closest('tr.pr');if(tr&&(e.key=='Enter'||e.key==' ')){e.preventDefault();toggle(tr);}});
+  document.querySelectorAll('#plan-explorer .chips button').forEach(function(b){b.addEventListener('click',function(){
+    filt=b.getAttribute('data-f');document.querySelectorAll('#plan-explorer .chips button').forEach(function(x){x.setAttribute('aria-pressed',x==b);});open=-1;render();ev('plan_filter',{filter:filt});});});
+  document.getElementById('pe-sort').addEventListener('change',function(){sort=+this.value;open=-1;render();ev('plan_sort',{sort:this.options[this.selectedIndex].text});});
+  render();
+
+  var sel=document.getElementById('w-plan'),out=document.getElementById('w-out'),nm=document.getElementById('w-planname');
+  function show(){var v=sel.value;if(v===''){out.hidden=true;nm.value='';return;}out.hidden=false;
+    if(v=='x'){nm.value='Other or not sure';out.innerHTML='<div class="big">About $522K</div><p>That\'s the typical Parkway Fields sale over the last 12 months. Three-bedroom homes sold for about $470K and five-bedroom homes for about $592K. Send the form below and I\'ll narrow it down for your home.</p>';return;}
+    var d=D[+v];nm.value=d[1]+' '+d[0];var diff=d[4]-522;
+    out.innerHTML='<div class="big">About '+K(d[4])+'</div><p><b>'+d[1]+' '+d[0]+'</b> homes sold for a typical '+K(d[4])+' over the last 12 months, and half sold between '+K(d[5])+' and '+K(d[6])+'. That\'s '+(diff===0?'right at':(diff>0?K(diff)+' above':K(-diff)+' below'))+' the neighborhood\'s typical sale.</p><p style="color:#5b6670;font-size:13.5px">Most of these were new builds. A finished basement, upgrades, lot and condition can move your number either way.</p>';
+    ev('value_range_view',{plan:nm.value});}
+  sel.addEventListener('change',show);
+  function pick(i){sel.value=i;show();}
+
+  var links=[].slice.call(document.querySelectorAll('#pfr .jump a')),map={};
+  links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a;});
+  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&map[e.target.id]){links.forEach(function(a){a.classList.remove('on');});var a=map[e.target.id];a.classList.add('on');var w=a.parentNode;w.scrollTo({left:a.offsetLeft-w.clientWidth/2+a.clientWidth/2,behavior:'smooth'});}});},{rootMargin:'-45% 0px -50% 0px'});
+    Object.keys(map).forEach(function(id){var s=document.getElementById(id);if(s)io.observe(s);});}
+  links.forEach(function(a){a.addEventListener('click',function(){ev('report_jump',{to:a.getAttribute('href').slice(1)});});});
+})();
+</script>
+<script src="/js/thanks.js?v=4"></script>
+<script src="/js/forms.js?v=6"></script>
 </div>
 <section class="cta-band">
 <h2>Own a home in Parkway Fields?</h2>
