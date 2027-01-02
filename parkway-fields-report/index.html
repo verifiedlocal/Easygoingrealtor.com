@@ -248,6 +248,7 @@
       </table>
       <p class="note">Plans with at least 5 sales, new builds and resales together. Price is the typical (median) sold price. Days is the typical days on market. Plans were matched from MLS remarks or, for Flagship homes, by size and number of floors. 19 homes that didn't clearly match a plan are left out.</p>
       <p class="call" id="denali"><b>Have a Lennar Denali?</b> It's a 2-story with 5 bedrooms, 3 baths and about 2,768 sq ft above ground. Too few have sold to show a fair typical price. The closest match is the Lennar Redwood, at about 2,778 sq ft, which sold for a typical $568K. <a href="#worth" data-den style="color:#1f6fa8;font-weight:600">What's my Denali worth?</a></p>
+      <p class="call" id="cascade"><b>Have a Lennar Cascade?</b> It's a one-level home with 3 bedrooms, 2 baths and about 2,157 sq ft on the main floor. Too few have sold to show a fair typical price. The closest match is the Lennar Arcadia, also a one-level with 3 bedrooms, which sold for a typical $500K. The Cascade is about 390 sq ft bigger, so yours may be worth more. <a href="#worth" data-cas style="color:#1f6fa8;font-weight:600">What's my Cascade worth?</a></p>
     </div>
   </section>
 
@@ -256,7 +257,7 @@
     <p class="lead">Pick your floor plan for a quick range from real Parkway Fields sales. Then get a free value report for your exact home.</p>
     <div class="card">
       <label class="wl" for="w-plan">My floor plan</label>
-      <select id="w-plan" class="wsel"><option value="">Choose a plan</option><option value="10">Granite (Flagship, 1-level)</option><option value="5">Redwood (Flagship, 2-story)</option><option value="7">Sequoia (Flagship, 2-story)</option><option value="6">Spruce (Flagship, 2-story)</option><option value="9">Arcadia (Lennar, 1-level)</option><option value="12">Cedar (Lennar, 1-level)</option><option value="n">Denali (Lennar, 2-story)</option><option value="4">Mesa (Lennar, 2-story)</option><option value="8">Pinnacle (Lennar, 2-story)</option><option value="2">Redwood (Lennar, 2-story)</option><option value="3">Sequoia (Lennar, 2-story)</option><option value="0">Teton (Lennar, 2-story)</option><option value="11">Wasatch (Lennar, 2-story)</option><option value="1">Yosemite (Lennar, 2-story)</option><option value="x">Other or not sure</option></select>
+      <select id="w-plan" class="wsel"><option value="">Choose a plan</option><option value="10">Granite (Flagship, 1-level)</option><option value="5">Redwood (Flagship, 2-story)</option><option value="7">Sequoia (Flagship, 2-story)</option><option value="6">Spruce (Flagship, 2-story)</option><option value="9">Arcadia (Lennar, 1-level)</option><option value="c">Cascade (Lennar, 1-level)</option><option value="12">Cedar (Lennar, 1-level)</option><option value="n">Denali (Lennar, 2-story)</option><option value="4">Mesa (Lennar, 2-story)</option><option value="8">Pinnacle (Lennar, 2-story)</option><option value="2">Redwood (Lennar, 2-story)</option><option value="3">Sequoia (Lennar, 2-story)</option><option value="0">Teton (Lennar, 2-story)</option><option value="11">Wasatch (Lennar, 2-story)</option><option value="1">Yosemite (Lennar, 2-story)</option><option value="x">Other or not sure</option></select>
       <div id="w-out" class="wout" hidden></div>
     </div>
     <div class="fcard wform">
@@ -421,6 +422,7 @@
   var sel=document.getElementById('w-plan'),out=document.getElementById('w-out'),nm=document.getElementById('w-planname');
   function show(){var v=sel.value;if(v===''){out.hidden=true;nm.value='';return;}out.hidden=false;
     if(v=='x'){nm.value='Other or not sure';out.innerHTML='<div class="big">About $522K</div><p>That\'s the typical Parkway Fields sale over the last 12 months. Three-bedroom homes sold for about $470K and five-bedroom homes for about $592K. Send the form below and I\'ll narrow it down for your home.</p>';return;}
+    if(v=='c'){var a=D.filter(function(d){return d[0]=='Arcadia'&&d[1]=='Lennar';})[0];nm.value='Lennar Cascade';out.innerHTML='<div class="big">Let\'s look closer</div><p>Fewer than 5 <b>Lennar Cascade</b> homes sold in our 12-month data, so there isn\'t a fair typical price yet. The closest match is the <b>Lennar Arcadia</b>, a smaller one-level home. Half of those sold between '+K(a[5])+' and '+K(a[6])+'. The Cascade is about 390 sq ft bigger, so yours may be worth more.</p><p style="color:#5b6670;font-size:13.5px">Your lot, basement and upgrades can move your number either way. Send the form below and I\'ll work it out for your home.</p>';ev('value_range_view',{plan:nm.value});return;}
     if(v=='n'){var q=D.filter(function(d){return d[0]=='Redwood'&&d[1]=='Lennar';})[0];nm.value='Lennar Denali';out.innerHTML='<div class="big">Let\'s look closer</div><p>Fewer than 5 <b>Lennar Denali</b> homes sold in our 12-month data, so there isn\'t a fair typical price yet. The closest match in size is the <b>Lennar Redwood</b>. Half of those sold between '+K(q[5])+' and '+K(q[6])+'.</p><p style="color:#5b6670;font-size:13.5px">Your lot, basement and upgrades can move your number either way. Send the form below and I\'ll work it out for your home.</p>';ev('value_range_view',{plan:nm.value});return;}
     var d=D[+v];nm.value=d[1]+' '+d[0];var diff=d[4]-522;
     out.innerHTML='<div class="big">About '+K(d[4])+'</div><p><b>'+d[1]+' '+d[0]+'</b> homes sold for a typical '+K(d[4])+' over the last 12 months, and half sold between '+K(d[5])+' and '+K(d[6])+'. That\'s '+(diff===0?'right at':(diff>0?K(diff)+' above':K(-diff)+' below'))+' the neighborhood\'s typical sale.</p><p style="color:#5b6670;font-size:13.5px">Most of these were new builds. A finished basement, upgrades, lot and condition can move your number either way.</p>';
@@ -428,6 +430,7 @@
   sel.addEventListener('change',show);
   function pick(i){sel.value=i;show();}
   var den=document.querySelector('[data-den]');if(den)den.addEventListener('click',function(){pick('n');});
+  var cas=document.querySelector('[data-cas]');if(cas)cas.addEventListener('click',function(){pick('c');});
 
   var links=[].slice.call(document.querySelectorAll('#pfr .jump a')),map={};
   links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a;});
