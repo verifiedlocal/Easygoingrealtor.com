@@ -36,6 +36,17 @@
         else if (n.indexOf('Notes: ') === 0) typed = n.slice(7);
         else rest.push(n);
       });
+      // Value reports: the lead email shows the address and condition but not Notes, so details about the home go there
+      if (data.type === 'Value report request') {
+        var about = [], other = [];
+        rest.forEach(function (n) {
+          if (n.indexOf('Address: ') === 0) { out.address = data.address = n.slice(9); other.push(n); }
+          else if (/^(Floor plan|Finished basement|Upgrades|Other upgrades): /.test(n)) about.push(n);
+          else other.push(n);
+        });
+        out.condition = data.details = about.join('\n');
+        out.notes = other.join(' | ');
+      }
       if (home.length) out.notes = rest.concat('Notes: ' + home.join(' | ') + (typed ? ' | ' + typed : '')).join(' | ');
       send(out, function () { window.egrThanks(data); },
         function (m) { err.innerHTML = m; });

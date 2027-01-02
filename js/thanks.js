@@ -34,7 +34,7 @@
       next: ["I'll contact you soon to set a time for your free walkthrough.", "At the walkthrough, we'll go over pricing and change any service that doesn't fit.", "If you'd like to move forward, I'll put the plan and final terms in writing."],
       fine: "The fee is an estimate. Final terms are set in a written listing agreement. Commissions are negotiable. Buyer's agent pay, if any, is separate.", link: ['Back to home', '/'] },
     'home-value': { h: 'Your home value report is in the works', title: 'What you requested',
-      rows: [['Report for', d.address], ['Condition', cond]],
+      rows: [['Report for', d.address], ['Condition', cond], ['About your home', d.details]],
       next: ["I'll look at recent sales near you and the homes you'd compete with.", "I'll email your report, usually within a day or two.", "Read it whenever you like. There's no pressure to sell."], link: ['Back to home', '/'] },
     'game-plan': { h: 'Your buyer game plan is in the works', title: 'What you told me',
       rows: notes(['Moving from', 'Timeline', 'Area', 'Price range', 'Lender', 'Home to sell', 'Home to film', 'Notes']),
